@@ -23,6 +23,7 @@ from scripts.math_builder import list_formulas, verify_formula_accuracy, verify_
 from scripts.post_assembler import compile_post_payload
 from scripts.posts_index import find_duplicate_posts
 from scripts.audit_post import audit_post_content, format_audit_report
+from scripts.comment_triage import build_mcp_triage_plan, run_live_triage, triage_comments
 from scripts.site_auditor import audit_site_export
 from scripts.media_dedup import apply_dedup_to_manifest, record_uploaded_manifest
 from scripts.mcp_bridge import (
@@ -286,6 +287,40 @@ def cmd_audit_site(args):
         print(f"[{item['severity'].upper():<8}] Post {item['post_id']} ({item['slug']}): {item['message']}")
     if len(report["fix_queue"]) > 25:
         print(f"... and {len(report['fix_queue']) - 25} more (save with --output fix_queue.json)")
+
+
+def cmd_comments_triage(args):
+    if args.live:
+        report = run_live_triage(
+            since_days=args.since_days,
+            max_replies=args.max_replies,
+            max_spam=args.max_spam,
+            apply=args.apply,
+        )
+    elif args.from_json:
+        if not os.path.exists(args.from_json):
+            print(f"Error: File not found: {args.from_json}", file=sys.stderr)
+            sys.exit(2)
+        with open(args.from_json, "r", encoding="utf-8") as f:
+            raw = json.load(f)
+        comments = raw if isinstance(raw, list) else raw.get("comments", [])
+        report = triage_comments(
+            comments=comments,
+            gemini_api_key=os.environ.get("GEMINI_API_KEY"),
+            since_days=args.since_days,
+            max_replies=args.max_replies,
+            max_spam=args.max_spam,
+        )
+    else:
+        print("Error: Provide --from-json <comments.json> or --live.", file=sys.stderr)
+        sys.exit(2)
+
+    out_obj = build_mcp_triage_plan(report) if args.emit_mcp else report
+    if args.output:
+        os.makedirs(os.path.dirname(os.path.abspath(args.output)), exist_ok=True)
+        with open(args.output, "w", encoding="utf-8") as f:
+            json.dump(out_obj, f, indent=2, ensure_ascii=False)
+    print(json.dumps(out_obj, indent=2, ensure_ascii=False))
 
 
 def cmd_pipeline(args):
@@ -565,6 +600,18 @@ def main():
     p_asite.add_argument("--output", default=None)
     p_asite.add_argument("--json", action="store_true")
     p_asite.set_defaults(func=cmd_audit_site)
+
+    # 9b. Comment Triage
+    p_ct = subparsers.add_parser("comments-triage", help="Triage pending student comments (dry-run by default)")
+    p_ct.add_argument("--from-json", default=None, help="MCP wp_list_comments output JSON")
+    p_ct.add_argument("--live", action="store_true", help="Fetch pending comments from WP REST API")
+    p_ct.add_argument("--apply", action="store_true", help="Apply live actions (default dry-run)")
+    p_ct.add_argument("--emit-mcp", action="store_true", help="Emit wp_bulk_moderate_comments + wp_reply_to_comment JSON")
+    p_ct.add_argument("--since-days", type=int, default=3)
+    p_ct.add_argument("--max-replies", type=int, default=20)
+    p_ct.add_argument("--max-spam", type=int, default=100)
+    p_ct.add_argument("--output", default=None)
+    p_ct.set_defaults(func=cmd_comments_triage)
 
     # 10. One-shot Pipeline
     p_pipe = subparsers.add_parser("pipeline", help="End-to-end PDF -> WebP -> Banner -> Contact Sheet -> Build -> Audit")

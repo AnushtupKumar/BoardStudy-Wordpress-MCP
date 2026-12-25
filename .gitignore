@@ -16,6 +16,7 @@ JEE_Topper_Notes/
 *.zip
 *.pdf
 *.webp
+!assets/backdrops/*.webp
 *.mp4
 *.log
 

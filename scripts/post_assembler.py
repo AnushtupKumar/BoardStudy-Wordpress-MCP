@@ -144,25 +144,37 @@ def find_related_product(
 
 
 def build_related_product_card(product: Dict[str, Any]) -> str:
-    """Builds a high-converting native Gutenberg product callout block."""
+    """Builds a sleek, high-conversion BoardStudy dark-slate product card matching banner/cover branding."""
+    import re as _re
     title = product.get("title", "Complete Topper Notes Package")
     url = product.get("url", "https://boardstudy.in/shop/")
-    price = product.get("price", "99")
-    mrp = product.get("mrp", "349")
+    price = str(product.get("price", "99"))
+    mrp = str(product.get("mrp", "349"))
+
+    try:
+        p_val = int(_re.sub(r"[^\d]", "", price))
+        m_val = int(_re.sub(r"[^\d]", "", mrp))
+        pct = int(round((1 - p_val / m_val) * 100)) if m_val > 0 else 0
+    except Exception:
+        pct = 0
+    save_label = f" • SAVE {pct}%" if pct > 0 else ""
 
     return (
-        '<!-- wp:group {"style":{"spacing":{"padding":{"top":"24px","bottom":"24px","left":"24px","right":"24px"},"margin":{"top":"32px","bottom":"32px"}},"border":{"radius":"12px","width":"1px"}},"borderColor":"cyan-bluish-gray","backgroundColor":"pale-cyan-blue","layout":{"type":"constrained"}} -->\n'
-        '<div class="wp-block-group has-border-color has-cyan-bluish-gray-border-color has-pale-cyan-blue-background-color has-background" style="border-width:1px;border-radius:12px;margin-top:32px;margin-bottom:32px;padding-top:24px;padding-right:24px;padding-bottom:24px;padding-left:24px">\n'
-        '<!-- wp:heading {"level":3} -->\n'
-        f'<h3 class="wp-block-heading">📚 Recommended Study Material: {title}</h3>\n'
+        '<!-- wp:group {"style":{"spacing":{"padding":{"top":"28px","bottom":"28px","left":"28px","right":"28px"},"margin":{"top":"32px","bottom":"32px"}},"border":{"radius":"16px","width":"1px","color":"#334155"},"color":{"background":"#0f172a","text":"#f8fafc"}},"layout":{"type":"constrained"}} -->\n'
+        '<div class="wp-block-group has-text-color has-background has-border-color" style="border-color:#334155;border-width:1px;border-radius:16px;color:#f8fafc;background-color:#0f172a;margin-top:32px;margin-bottom:32px;padding-top:28px;padding-right:28px;padding-bottom:28px;padding-left:28px;box-shadow:0 12px 30px rgba(15,23,42,0.18)">\n'
+        '<!-- wp:paragraph {"style":{"typography":{"fontSize":"12px","fontWeight":"700","letterSpacing":"0.08em","textTransform":"uppercase"},"color":{"text":"#fbbf24"},"spacing":{"margin":{"top":"0px","bottom":"10px"}}}} -->\n'
+        f'<p class="has-text-color" style="color:#fbbf24;margin-top:0px;margin-bottom:10px;font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase">COMPLETE NOTES BUNDLE{save_label}</p>\n'
+        '<!-- /wp:paragraph -->\n'
+        '<!-- wp:heading {"level":3,"style":{"color":{"text":"#ffffff"},"typography":{"fontSize":"22px","lineHeight":"1.35"},"spacing":{"margin":{"top":"0px","bottom":"10px"}}}} -->\n'
+        f'<h3 class="wp-block-heading has-text-color" style="color:#ffffff;margin-top:0px;margin-bottom:10px;font-size:22px;line-height:1.35">{title}</h3>\n'
         '<!-- /wp:heading -->\n'
-        '<!-- wp:paragraph -->\n'
-        '<p>Boost your exam preparation with topper-verified handwritten notes covering all chapters, key formula sheets, derivations, and quick revision short-tricks. Available for instant PDF download with 6 months validity across all your devices.</p>\n'
+        '<!-- wp:paragraph {"style":{"color":{"text":"#cbd5e1"},"typography":{"fontSize":"15px"},"spacing":{"margin":{"top":"0px","bottom":"20px"}}}} -->\n'
+        '<p class="has-text-color" style="color:#cbd5e1;margin-top:0px;margin-bottom:20px;font-size:15px">Printable chapter-wise PDFs for offline revision • Instant delivery • 6 months access across phone, tablet &amp; laptop.</p>\n'
         '<!-- /wp:paragraph -->\n'
         '<!-- wp:buttons {"layout":{"type":"flex","justifyContent":"left"}} -->\n'
         '<div class="wp-block-buttons">\n'
-        '<!-- wp:button {"backgroundColor":"luminous-vivid-amber","textColor":"black","style":{"border":{"radius":"8px"}}} -->\n'
-        f'<div class="wp-block-button"><a class="wp-block-button__link has-black-color has-luminous-vivid-amber-background-color has-text-color has-background wp-element-button" href="{url}" style="border-radius:8px"><strong>👉 Download Complete Notes (₹{price} <del style="opacity:0.7">₹{mrp}</del>)</strong></a></div>\n'
+        '<!-- wp:button {"style":{"border":{"radius":"10px"},"color":{"background":"#f59e0b","text":"#0f172a"},"spacing":{"padding":{"top":"12px","bottom":"12px","left":"22px","right":"22px"}},"typography":{"fontSize":"15px","fontWeight":"700"}}} -->\n'
+        f'<div class="wp-block-button"><a class="wp-block-button__link has-text-color has-background wp-element-button" href="{url}" style="border-radius:10px;color:#0f172a;background-color:#f59e0b;padding-top:12px;padding-right:22px;padding-bottom:12px;padding-left:22px;font-size:15px;font-weight:700">Download Complete PDF — ₹{price} <del style="opacity:0.6;font-weight:500;margin-left:4px">₹{mrp}</del></a></div>\n'
         '<!-- /wp:button -->\n'
         '</div>\n'
         '<!-- /wp:buttons -->\n'

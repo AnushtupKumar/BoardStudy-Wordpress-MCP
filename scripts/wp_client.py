@@ -244,12 +244,12 @@ def assign_filebird_folder(
     user, pwd = get_wp_credentials(username, app_password)
     if not (user and pwd):
         raise RuntimeError("FileBird folder assignment requires WP_USER and WP_APP_PASSWORD.")
-    url = f"{get_site_url(site_url)}/wp-json/filebird/v1/set-attachment-folder"
+    url = f"{get_site_url(site_url)}/wp-json/filebird/v1/assign-folder"
     headers = {"Authorization": build_basic_auth_header(user, pwd)}
     data, _ = http_json(
         url,
         method="POST",
-        payload={"folder": int(folder_id), "ids": [int(i) for i in attachment_ids]},
+        payload={"folderId": int(folder_id), "ids": [int(i) for i in attachment_ids]},
         headers=headers,
     )
     return data if isinstance(data, dict) else {"result": data}

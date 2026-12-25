@@ -72,7 +72,7 @@ class TestProductivityFeatures(unittest.TestCase):
             up = mcp_bridge.build_mcp_upload_plan(manifest_path, filebird_folder_id=247)
             self.assertEqual(up["pending_uploads_count"], 1)
             self.assertEqual(up["reused_uploads_count"], 1)
-            self.assertEqual(up["filebird_assign"]["arguments"]["body"]["folder"], 247)
+            self.assertEqual(up["filebird_assign"]["arguments"]["body"]["folderId"], 247)
 
             payload_path = os.path.join(tmp, "post.json")
             with open(payload_path, "w") as f:

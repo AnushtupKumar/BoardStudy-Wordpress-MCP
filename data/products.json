@@ -40,12 +40,22 @@
     "exam_only": ["jee"]
   },
   {
+    "id": 83021,
+    "title": "Class 10 Social Science Notes PDF Download 2026-2027 (Topper's Handwritten Notes)",
+    "url": "https://boardstudy.in/download/class-10-social-science-notes-pdf/",
+    "price": "149",
+    "mrp": "449",
+    "subjects": ["social science", "sst", "history", "geography", "economics", "political science"],
+    "grades": ["class 10"],
+    "exact_grade": true
+  },
+  {
     "id": 104997,
     "title": "कक्षा 10 सामाजिक विज्ञान नोट्स पीडीएफ़ 2026-2027 (Topper’s Notes)",
     "url": "https://boardstudy.in/download/class-10-social-science-notes-in-hindi/",
     "price": "99",
     "mrp": "349",
-    "subjects": ["social science", "सामाजिक विज्ञान", "sst"],
+    "subjects": ["सामाजिक विज्ञान"],
     "grades": ["class 10"],
     "exact_grade": true
   },
@@ -53,8 +63,8 @@
     "id": 18420,
     "title": "Class 10 Science Notes PDF Download 2026-2027 (Topper's Handwritten Notes)",
     "url": "https://boardstudy.in/download/class-10-science-notes-pdf-download/",
-    "price": "99",
-    "mrp": "349",
+    "price": "149",
+    "mrp": "449",
     "subjects": ["science", "विज्ञान"],
     "grades": ["class 10"],
     "exact_grade": true
@@ -62,9 +72,9 @@
   {
     "id": 89088,
     "title": "Class 10 Science + Social Science Notes PDF Download 2026-2027 (Combo)",
-    "url": "https://boardstudy.in/download/class-10-science-social-science-notes/",
-    "price": "149",
-    "mrp": "499",
+    "url": "https://boardstudy.in/download/class-10-science-and-social-science-notes/",
+    "price": "249",
+    "mrp": "999",
     "subjects": ["science + social science", "combo"],
     "grades": ["class 10"],
     "exact_grade": true

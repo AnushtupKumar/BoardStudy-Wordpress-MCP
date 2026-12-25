@@ -82,7 +82,8 @@ class TestProductMatchingAndStorage(unittest.TestCase):
         self.assertEqual(post_assembler.find_related_product("Class 11", "Chemistry", category="JEE")["id"], 153030)
 
     def test_social_science_does_not_match_science(self):
-        self.assertEqual(post_assembler.find_related_product("Class 10", "Social Science")["id"], 104997)
+        self.assertEqual(post_assembler.find_related_product("Class 10", "Social Science")["id"], 83021)
+        self.assertEqual(post_assembler.find_related_product("Class 10", "सामाजिक विज्ञान")["id"], 104997)
         self.assertEqual(post_assembler.find_related_product("Class 10", "Science")["id"], 18420)
 
     def test_product_storage_separation_and_exam_copy(self):

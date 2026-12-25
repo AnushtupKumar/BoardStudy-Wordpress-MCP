@@ -72,10 +72,10 @@ def build_mcp_upload_plan(
         filebird_step = {
             "tool": "wp_rest_write",
             "arguments": {
-                "route": "/filebird/v1/set-attachment-folder",
+                "route": "/filebird/v1/assign-folder",
                 "method": "POST",
                 "body": {
-                    "folder": int(filebird_folder_id),
+                    "folderId": int(filebird_folder_id),
                     "ids": known_ids,
                     "_note": "Append attachment IDs returned from wp_upload_media calls above before executing.",
                 },
