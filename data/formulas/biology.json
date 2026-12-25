@@ -1,0 +1,18 @@
+{
+  "genetics": [
+    {
+      "topic": "Hardy-Weinberg Equilibrium",
+      "latex": "p^2 + 2pq + q^2 = 1, \\quad p + q = 1",
+      "mathml": "<mrow><msup><mi>p</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>p</mi><mi>q</mi><mo>+</mo><msup><mi>q</mi><mn>2</mn></msup><mo>=</mo><mn>1</mn><mo separator=\"true\">,</mo><mspace width=\"1em\"></mspace><mi>p</mi><mo>+</mo><mi>q</mi><mo>=</mo><mn>1</mn></mrow>",
+      "desc": "Allele and genotype frequencies remain constant in a large randomly mating population without evolutionary forces."
+    }
+  ],
+  "photosynthesis": [
+    {
+      "topic": "Overall Equation of Photosynthesis",
+      "latex": "6CO_2 + 12H_2O \\xrightarrow{\\text{light}} C_6H_{12}O_6 + 6H_2O + 6O_2",
+      "mathml": "<mrow><mn>6</mn><mi>C</mi><msub><mi>O</mi><mn>2</mn></msub><mo>+</mo><mn>12</mn><msub><mi>H</mi><mn>2</mn></msub><mi>O</mi><mo>→</mo><msub><mi>C</mi><mn>6</mn></msub><msub><mi>H</mi><mn>12</mn></msub><msub><mi>O</mi><mn>6</mn></msub><mo>+</mo><mn>6</mn><msub><mi>H</mi><mn>2</mn></msub><mi>O</mi><mo>+</mo><mn>6</mn><msub><mi>O</mi><mn>2</mn></msub></mrow>",
+      "desc": "Balanced overall equation for oxygenic photosynthesis in green plants."
+    }
+  ]
+}

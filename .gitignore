@@ -1,0 +1,24 @@
+# Python & virtualenv
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Secrets & local config
+.env
+.env.local
+
+# Generated artifacts & large media
+dist/
+processed_*/
+scratch/
+JEE_Topper_Notes/
+*.zip
+*.pdf
+*.webp
+*.mp4
+*.log
+
+# OS / Editor metadata
+.directory
+.DS_Store

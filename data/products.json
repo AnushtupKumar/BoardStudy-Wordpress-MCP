@@ -1,0 +1,92 @@
+[
+  {
+    "id": 153030,
+    "title": "JEE Main & Advanced Chemistry Topper Handwritten Notes (27 Chapters PDF)",
+    "url": "https://boardstudy.in/download/jee-chemistry-notes-27-chapters/",
+    "price": "99",
+    "mrp": "349",
+    "subjects": ["chemistry", "chemical sciences", "रसायनशास्त्र"],
+    "grades": ["jee", "class 11", "class 12", "neet"],
+    "exam_only": ["jee", "neet"]
+  },
+  {
+    "id": 153029,
+    "title": "JEE Main & Advanced Physics Topper Handwritten Notes (36 Chapters PDF)",
+    "url": "https://boardstudy.in/download/jee-physics-notes-36-chapters/",
+    "price": "99",
+    "mrp": "349",
+    "subjects": ["physics", "physical sciences", "भौतिकी"],
+    "grades": ["jee", "class 11", "class 12", "neet"],
+    "exam_only": ["jee", "neet"]
+  },
+  {
+    "id": 153031,
+    "title": "JEE Main & Advanced Mathematics Topper Handwritten Notes (24 Chapters PDF)",
+    "url": "https://boardstudy.in/download/jee-mathematics-notes-24-chapters/",
+    "price": "99",
+    "mrp": "349",
+    "subjects": ["maths", "mathematics", "math", "गणित"],
+    "grades": ["jee", "class 11", "class 12"],
+    "exam_only": ["jee"]
+  },
+  {
+    "id": 153028,
+    "title": "JEE Main & Advanced Topper Notes – Complete PCM Mega Bundle (87 Chapters PDF)",
+    "url": "https://boardstudy.in/download/jee-pcm-mega-bundle-87-chapters/",
+    "price": "199",
+    "mrp": "599",
+    "subjects": ["pcm", "combo", "bundle", "jee"],
+    "grades": ["jee", "class 11", "class 12"],
+    "exam_only": ["jee"]
+  },
+  {
+    "id": 104997,
+    "title": "कक्षा 10 सामाजिक विज्ञान नोट्स पीडीएफ़ 2026-2027 (Topper’s Notes)",
+    "url": "https://boardstudy.in/download/class-10-social-science-notes-in-hindi/",
+    "price": "99",
+    "mrp": "349",
+    "subjects": ["social science", "सामाजिक विज्ञान", "sst"],
+    "grades": ["class 10"],
+    "exact_grade": true
+  },
+  {
+    "id": 18420,
+    "title": "Class 10 Science Notes PDF Download 2026-2027 (Topper's Handwritten Notes)",
+    "url": "https://boardstudy.in/download/class-10-science-notes-pdf-download/",
+    "price": "99",
+    "mrp": "349",
+    "subjects": ["science", "विज्ञान"],
+    "grades": ["class 10"],
+    "exact_grade": true
+  },
+  {
+    "id": 89088,
+    "title": "Class 10 Science + Social Science Notes PDF Download 2026-2027 (Combo)",
+    "url": "https://boardstudy.in/download/class-10-science-social-science-notes/",
+    "price": "149",
+    "mrp": "499",
+    "subjects": ["science + social science", "combo"],
+    "grades": ["class 10"],
+    "exact_grade": true
+  },
+  {
+    "id": 8235,
+    "title": "Class 12 Physics Notes PDF Download 2026-2027 (Topper's Handwritten Notes)",
+    "url": "https://boardstudy.in/download/class-12-physics-notes-pdf-download/",
+    "price": "99",
+    "mrp": "349",
+    "subjects": ["physics", "भौतिकी"],
+    "grades": ["class 12"],
+    "exact_grade": true
+  },
+  {
+    "id": 8251,
+    "title": "Class 12 Chemistry Notes PDF Download 2026-2027 (Topper's Handwritten Notes)",
+    "url": "https://boardstudy.in/download/class-12-chemistry-notes-pdf-download/",
+    "price": "99",
+    "mrp": "349",
+    "subjects": ["chemistry", "रसायनशास्त्र"],
+    "grades": ["class 12"],
+    "exact_grade": true
+  }
+]

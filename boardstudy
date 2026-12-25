@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# BoardStudy Master CLI Wrapper
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+exec "$DIR/.venv/bin/python3" "$DIR/scripts/boardstudy.py" "$@"
+
