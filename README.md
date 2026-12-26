@@ -60,6 +60,15 @@ pip install -r requirements.txt
 ./boardstudy audit payload.json --json
 ./boardstudy audit-site posts_export.json --output fix_queue.json
 
+# Local SQLite context DB & token-saving web PDF fetcher (zero HTML in AI context)
+./boardstudy queue --json
+./boardstudy db seed
+./boardstudy db sources
+./boardstudy db pending --source bseb-class12-model-2027
+./boardstudy db audit-queue fix_queue.json --max-items 5 --mark-queued --json
+./boardstudy fetch links "https://biharboardonline.com/modelpaperinter.html" --save-source bseb-12-2027 --board "Bihar Board" --grade "Class 12" --json
+./boardstudy fetch download --source bseb-class12-model-2027 --outdir "scratch/bseb_rest" --limit 5 --json
+
 # Media, dedup & FileBird management
 ./boardstudy media stats
 ./boardstudy media folders --search "Chemistry" --top 10 --json
@@ -88,14 +97,17 @@ pip install -r requirements.txt
 ├── data/
 │   ├── categories.json         # WordPress category name -> term ID map
 │   ├── products.json           # Cached WooCommerce digital product catalog
-│   └── filebird_folders.json   # Cached FileBird virtual folder tree
+│   ├── filebird_folders.json   # Cached FileBird virtual folder tree
+│   ├── boardstudy_context.db   # SQLite DB (verified sources, pending PDFs, task memory, audit dedup)
+│   └── editorial_playbook.md   # Persistent quality rules, Good vs. Bad examples & learned fixes
 ├── .agents/skills/
 │   ├── wordpress-pdf-to-post/
 │   ├── boardstudy-human-voice/
 │   ├── boardstudy-media-manager/
 │   ├── boardstudy-math-formulas/
 │   ├── boardstudy-digital-products/
-│   └── boardstudy-quality-audit/
+│   ├── boardstudy-quality-audit/
+│   └── boardstudy-task-ops/
 ├── scripts/
 │   ├── wp_client.py            # Shared HTTP/IPv6/retry/FileBird client
 │   ├── boardstudy.py           # Master CLI entrypoint
@@ -107,6 +119,8 @@ pip install -r requirements.txt
 │   ├── post_assembler.py       # Gutenberg payload compiler (draft-enforced)
 │   ├── audit_post.py           # Quality, SEO, math & anti-AI gate (exit 1 on fail)
 │   ├── bulk_uploader.py        # Concurrent media uploader + FileBird assign
+│   ├── context_db.py           # Local SQLite context & verified source DB
+│   ├── web_fetcher.py          # Token-saving PDF link extractor & downloader
 │   ├── media_manager.py        # Live media stats, alt audit & FileBird ops
 │   ├── product_generator.py    # WooCommerce bundle/cover/CSV/ZIP/REST engine
 │   ├── video_generator.py      # Promotional video generator

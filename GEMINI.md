@@ -30,6 +30,7 @@ Detailed runbooks, copywriting templates, design specs, and test procedures are 
 | **`boardstudy-math-formulas`** | KaTeX LaTeX annotations, MathML generation, and verified identities. | [SKILL.md](file:///home/anushtup/Projects/BoardStudy%20Wordpress/.agents/skills/boardstudy-math-formulas/SKILL.md) |
 | **`boardstudy-digital-products`** | WooCommerce digital products, 1050×1050 covers, bundles, and REST publishing. | [SKILL.md](file:///home/anushtup/Projects/BoardStudy%20Wordpress/.agents/skills/boardstudy-digital-products/SKILL.md) |
 | **`boardstudy-quality-audit`** | Automated and manual pre-publish quality audits and compliance scoring. | [SKILL.md](file:///home/anushtup/Projects/BoardStudy%20Wordpress/.agents/skills/boardstudy-quality-audit/SKILL.md) |
+| **`boardstudy-task-ops`** | 3-role Planner → Executor → Reviewer task automation, DoD rubrics, Resume Queue, and playbook rules. | [SKILL.md](file:///home/anushtup/Projects/BoardStudy%20Wordpress/.agents/skills/boardstudy-task-ops/SKILL.md) |
 
 ---
 
@@ -86,6 +87,26 @@ The unified CLI tool `./boardstudy` (powered by `.venv/bin/python3`) automates a
 
 # Post-publish site health audit & prioritized fix queue:
 ./boardstudy audit-site posts_export.json --output fix_queue.json
+
+# Local SQLite context DB (verified sources, pending PDFs, task memory, audit dedup):
+./boardstudy queue --json
+./boardstudy verify-links --file "scratch/links.md" --json
+./boardstudy db sources
+./boardstudy db pending --source bseb-class12-model-2027
+./boardstudy db mark-uploaded --source <id> --filename "<name>" --drive-file-id <fid> --drive-folder-id <folder_id>
+./boardstudy db log-task --row 2 --summary "..." --source-url "..." --drive-folder-id "..." --completed "..." --remaining "..."
+./boardstudy db audit-queue fix_queue.json --max-items 5 --mark-queued --json
+./boardstudy db search "thermodynamics mind map" --type mind_map --json
+
+# Unified Content Vault (PDFs, 1-page mind maps, images, web Markdown, MCQs/quizzes):
+./boardstudy vault ingest "path/to/mindmap.pdf" --title "Thermodynamics Mind Map" --grade "Class 11" --subject "Chemistry"
+./boardstudy vault save-web --title "BSEB 2027 Pattern" --url "https://..." --input page.md
+./boardstudy vault save-quiz --title "Class 12 Physics Ch 1 MCQs" --input mcqs.json
+./boardstudy vault list --type quiz_mcq --json
+
+# Token-saving web PDF link extractor & downloader (zero HTML in AI context; skips anti-bot gates):
+./boardstudy fetch links "https://biharboardonline.com/modelpaperinter.html" --save-source bseb-12-2027 --board "Bihar Board" --grade "Class 12" --json
+./boardstudy fetch download --source bseb-class12-model-2027 --outdir "scratch/bseb_rest" --limit 5 --json
 
 # Process PDF to 180 DPI WebP & canonical manifest.json (parallel + cached):
 ./boardstudy process "path/to/notes.pdf" --title "Post Title" --workers 4

@@ -19,6 +19,8 @@ JEE_Topper_Notes/
 !assets/backdrops/*.webp
 *.mp4
 *.log
+*.db-wal
+*.db-shm
 
 # OS / Editor metadata
 .directory
