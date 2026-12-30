@@ -1,0 +1,22 @@
+[
+  {
+    "grade": "Class 10",
+    "subject": "Mathematics",
+    "chapter_num": "1",
+    "chapter": "Real Numbers",
+    "topics": [
+      "Introduction to NCERT Solutions Series and Chapter Overview",
+      "Basics of Factors and Prime Numbers",
+      "Exercise 1.1 Q1: Expressing Numbers as a Product of Prime Factors (140, 156, 3825, 5005, 7429)",
+      "Exercise 1.1 Q2: Finding HCF and LCM of Pairs and Verifying LCM × HCF = Product",
+      "Exercise 1.1 Q3: Finding HCF and LCM of Three Integers by Prime Factorization",
+      "Exercise 1.1 Q4: Finding LCM of 306 and 657 Given HCF = 9",
+      "Exercise 1.1 Q5: Checking Whether 6^n Can End with the Digit 0",
+      "Exercise 1.1 Q6: Explaining Why Given Expressions Are Composite Numbers",
+      "Exercise 1.1 Q7: Circular Path Word Problem (Sonia and Ravi)",
+      "Exercise 1.2 Q1: Proving √5 Is Irrational by Contradiction",
+      "Exercise 1.2 Q2: Proving 3 + 2√5 Is Irrational",
+      "Exercise 1.2 Q3: Proving 1/√2 Is Irrational (7√5 and 6 + √2 Noted as Same Method)"
+    ]
+  }
+]

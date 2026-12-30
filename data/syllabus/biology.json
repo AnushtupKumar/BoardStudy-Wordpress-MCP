@@ -1,0 +1,62 @@
+[
+  {
+    "grade": "Class 11",
+    "subject": "Biology",
+    "chapter_num": "8",
+    "chapter": "Cell: The Unit of Life",
+    "topics": [
+      "Cell Theory and Prokaryotic vs Eukaryotic Cells",
+      "Plasma Membrane and Cell Wall Structure",
+      "Endomembrane System (ER, Golgi, Lysosomes, Vacuoles)",
+      "Mitochondria, Plastids, Ribosomes, and Nucleus"
+    ]
+  },
+  {
+    "grade": "Class 11",
+    "subject": "Biology",
+    "chapter_num": "10",
+    "chapter": "Cell Cycle and Cell Division",
+    "topics": [
+      "Interphase (G1, S, G2 Phases) and M Phase",
+      "Stages of Mitosis and Cytokinesis",
+      "Meiosis I and II with Crossing Over",
+      "Significance of Mitosis and Meiosis"
+    ]
+  },
+  {
+    "grade": "Class 12",
+    "subject": "Biology",
+    "chapter_num": "2",
+    "chapter": "Sexual Reproduction in Flowering Plants",
+    "topics": [
+      "Microsporogenesis and Pollen Grain Structure",
+      "Megasporogenesis and Embryo Sac Development",
+      "Pollination Types and Outbreeding Devices",
+      "Double Fertilization, Endosperm, and Seed Development"
+    ]
+  },
+  {
+    "grade": "Class 12",
+    "subject": "Biology",
+    "chapter_num": "5",
+    "chapter": "Principles of Inheritance and Variation",
+    "topics": [
+      "Mendel's Laws of Inheritance and Monohybrid/Dihybrid Crosses",
+      "Incomplete Dominance and Codominance",
+      "Linkage, Recombination, and Sex Determination",
+      "Mendelian and Chromosomal Disorders"
+    ]
+  },
+  {
+    "grade": "Class 12",
+    "subject": "Biology",
+    "chapter_num": "6",
+    "chapter": "Molecular Basis of Inheritance",
+    "topics": [
+      "DNA Double Helix Structure and Packaging",
+      "DNA Replication (Semiconservative Mechanism)",
+      "Transcription, Genetic Code, and Translation",
+      "Lac Operon and Regulation of Gene Expression"
+    ]
+  }
+]

@@ -15,6 +15,7 @@ Default DB path: `data/boardstudy_context.db`.
 from __future__ import annotations
 
 import hashlib
+import json
 import os
 import sqlite3
 import urllib.parse
@@ -158,6 +159,69 @@ def init_db(db_path: Optional[str] = None) -> str:
                 INSERT INTO content_fts(rowid, title, content_type, board, grade, subject, year, text_preview)
                 VALUES (new.id, new.title, new.content_type, new.board, new.grade, new.subject, new.year, new.text_preview);
             END;
+
+            CREATE TABLE IF NOT EXISTS kv_state (
+                key TEXT PRIMARY KEY,
+                value_json TEXT NOT NULL,
+                updated_at TEXT NOT NULL
+            );
+
+            CREATE TABLE IF NOT EXISTS cache_entries (
+                namespace TEXT NOT NULL,
+                key TEXT NOT NULL,
+                value_json TEXT NOT NULL,
+                updated_at TEXT NOT NULL,
+                PRIMARY KEY (namespace, key)
+            );
+
+            CREATE TABLE IF NOT EXISTS run_telemetry (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                command TEXT NOT NULL,
+                task_ref TEXT NOT NULL DEFAULT '',
+                status TEXT NOT NULL,
+                duration_ms INTEGER NOT NULL DEFAULT 0,
+                retries INTEGER NOT NULL DEFAULT 0,
+                quality_score INTEGER,
+                error_message TEXT NOT NULL DEFAULT '',
+                meta_json TEXT NOT NULL DEFAULT '{}',
+                created_at TEXT NOT NULL
+            );
+
+            CREATE INDEX IF NOT EXISTS idx_run_telemetry_command
+                ON run_telemetry(command, created_at);
+
+            CREATE TABLE IF NOT EXISTS site_metrics (
+                post_key TEXT PRIMARY KEY,
+                post_id INTEGER,
+                slug TEXT NOT NULL DEFAULT '',
+                title TEXT NOT NULL DEFAULT '',
+                post_type TEXT NOT NULL DEFAULT 'post',
+                seo_score INTEGER,
+                focus_keyword TEXT NOT NULL DEFAULT '',
+                traffic_clicks INTEGER NOT NULL DEFAULT 0,
+                impressions INTEGER NOT NULL DEFAULT 0,
+                revenue_inr REAL NOT NULL DEFAULT 0.0,
+                related_product_id INTEGER,
+                is_404 INTEGER NOT NULL DEFAULT 0,
+                notes TEXT NOT NULL DEFAULT '',
+                updated_at TEXT NOT NULL
+            );
+
+            CREATE TABLE IF NOT EXISTS suggestions (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                suggestion_key TEXT NOT NULL UNIQUE,
+                category TEXT NOT NULL,
+                title TEXT NOT NULL,
+                action TEXT NOT NULL,
+                evidence_json TEXT NOT NULL DEFAULT '{}',
+                impact_score INTEGER NOT NULL DEFAULT 50,
+                status TEXT NOT NULL DEFAULT 'pending',
+                created_at TEXT NOT NULL,
+                resolved_at TEXT NOT NULL DEFAULT ''
+            );
+
+            CREATE INDEX IF NOT EXISTS idx_suggestions_status
+                ON suggestions(status, impact_score DESC);
             """
         )
     return path
@@ -589,74 +653,12 @@ def search_content(
 
 def seed_verified_sources(db_path: Optional[str] = None) -> Dict[str, Any]:
     """
-    Seeds known verified board sources & Bihar Board Class 12 Model Paper 2027
-    file statuses (12 uploaded + 21 pending). Idempotent — safe to re-run.
+    Seeds known blocked/redirected portals so automation never wastes time
+    retrying Cloudflare-gated or broken pages. Idempotent — safe to re-run.
     """
     init_db(db_path)
 
-    # 1. Bihar Board Class 12 Model Paper 2027 (verified direct PDFs)
-    bseb_base = "https://biharboardonline.com/files/InterModelPaper/2027/"
-    bseb_folder_id = "1Vv8B_jpLfWcgpKoCukCd5YJldx2qoQ4m"
-    upsert_source(
-        source_id="bseb-class12-model-2027",
-        board="Bihar Board (BSEB)",
-        grade="Class 12",
-        stream="Science / Commerce / Arts / Languages",
-        resource_type="Model Paper",
-        year="2027",
-        index_url="https://biharboardonline.com/modelpaperinter.html",
-        base_url=bseb_base,
-        access_status="direct_pdf",
-        notes="Official BSEB portal; HTTP 200 application/pdf. 2025/2026 archives returned 404.",
-        db_path=db_path,
-    )
-
-    uploaded_map = {
-        "105_English_205_305.pdf": ("English", "1IJoKFfozCwbxrrI2gioM1KuMSxDSM4_m"),
-        "106_Hindi_125_206_224.pdf": ("Hindi", "1l9Pj9cayLucsu7iGH-bdr3w7F-eHUWhW"),
-        "117_Physics.pdf": ("Physics", "1QJT1Gm2vJPfx3Wkh8hbGz1f3-aF8c71S"),
-        "118_Chemistry.pdf": ("Chemistry", "1oL2e_aWuxaAwWI5edEqBt5_O48h5U9Sb"),
-        "119_Biology.pdf": ("Biology", "1kgfZjjS-g67wEiPrYzkts6Ew0wrE1_PJ"),
-        "121_327_MATH.pdf": ("Mathematics", "10bQkew6b7trQ_MUECEzVw77B36uVXh1S"),
-        "217_Business Studies.pdf": ("Business Studies", "1LE3lG1eetGMjKUHofR1CGCzV2DvKrwqx"),
-        "219_Economics.pdf": ("Economics (Commerce)", "19yLsAc6HEKXKBo9YX2E1v6Gb1_jE5msp"),
-        "220_Accountancy.pdf": ("Accountancy", "1c4FlVlGbB6AiBfZTK2kMbRq1IamW0wqK"),
-        "321_History.pdf": ("History", "1e6giXy7UqCyafxG21sv0baQeu3TXWp4H"),
-        "322_Political Science.pdf": ("Political Science", "105yN8b2Fg-yapsG6So3dkiZV44iEO9KU"),
-        "323_Geography.pdf": ("Geography", "12u8cEKGIxDe5KvnQQCtqAKZ8Eu1yN01M"),
-    }
-    pending_list = [
-        ("Urdu", "107_207_307_503_Urdu.pdf"),
-        ("Maithili", "108_Maithli_208_308_504.pdf"),
-        ("Sanskrit", "109_Sanskrit_209_309_505.pdf"),
-        ("Prakrit", "110_Prakrit_210_310_506.pdf"),
-        ("Magahi", "111_Magahi_211_311_507.pdf"),
-        ("Bhojpuri", "112_Bhojpuri_212_312_508.pdf"),
-        ("Arabic", "113_Arabic_213_313_509.pdf"),
-        ("Persian", "114_214_314_510_Persian.pdf"),
-        ("Pali", "115_Pali_215_315_511.pdf"),
-        ("Bangla", "116_Bangla_216_316_512.pdf"),
-        ("Agriculture", "120_Agriculture.pdf"),
-        ("Computer Science", "122_Computer Science_221_328.pdf"),
-        ("Multimedia & Web Technology", "123_Multimedia  Web Technology_222_329.pdf"),
-        ("Entrepreneurship", "218_Entrepenureship.pdf"),
-        ("Yoga & Physical Education", "317_Yoga  Physical Education_502.pdf"),
-        ("Music", "318_Music.pdf"),
-        ("Home Science", "319_Home science.pdf"),
-        ("Philosophy", "320_Philosophy.pdf"),
-        ("Psychology", "324_Psychology.pdf"),
-        ("Sociology", "325_Sociology.pdf"),
-        ("Economics (Arts)", "326_Economics.pdf"),
-    ]
-
-    file_rows: List[Tuple[str, str, str, str, str, str]] = []
-    for fname, (subj, fid) in uploaded_map.items():
-        file_rows.append((subj, fname, bseb_base + urllib.parse.quote(fname), "uploaded", fid, bseb_folder_id))
-    for subj, fname in pending_list:
-        file_rows.append((subj, fname, bseb_base + urllib.parse.quote(fname), "pending", "", bseb_folder_id))
-    upsert_source_files("bseb-class12-model-2027", file_rows, db_path=db_path)
-
-    # 2. Known blocked/redirected portals (recorded so AI never wastes time retrying them!)
+    # Known blocked/redirected portals (recorded so AI never wastes time retrying them)
     upsert_source(
         source_id="aglasem-schools-bseb12",
         board="Bihar Board (BSEB)",
@@ -678,24 +680,11 @@ def seed_verified_sources(db_path: Optional[str] = None) -> Dict[str, Any]:
         db_path=db_path,
     )
 
-    # 3. Task context mirror of Sheet1 Row 2 / AI Context
-    upsert_task_context(
-        sheet_row=2,
-        task_summary="Bihar Board Class 12 Model Paper 2027 PDFs (12 core subjects uploaded)",
-        source_url="https://biharboardonline.com/modelpaperinter.html",
-        drive_folder_id=bseb_folder_id,
-        completed_task=", ".join(sorted(uploaded_map.keys())),
-        remaining_task=", ".join(fname for _, fname in pending_list),
-        status="Ready to Review",
-        notes="12 core subjects uploaded to Drive; 21 remaining subjects tracked in source_files.",
-        db_path=db_path,
-    )
-
     return {
         "db_path": db_path or DEFAULT_DB_PATH,
         "sources": len(list_sources(db_path=db_path)),
-        "uploaded": len(uploaded_map),
-        "pending": len(pending_list),
+        "uploaded": 0,
+        "pending": 0,
     }
 
 
@@ -774,3 +763,446 @@ def get_resume_queue(
         "unfinished_tasks": unfinished_tasks,
         "unqueued_audit_findings": unqueued_audit,
     }
+
+
+# ---------------------------------------------------------------------------
+# Unified State, Cache Sync, Telemetry & Live Site Metrics
+# ---------------------------------------------------------------------------
+
+def set_kv_state(key: str, value: Any, db_path: Optional[str] = None) -> Dict[str, Any]:
+    """Store a JSON-serializable state object in SQLite `kv_state`."""
+    init_db(db_path)
+    now = _utc_now()
+    encoded = json.dumps(value, ensure_ascii=False)
+    with _connect(db_path) as conn:
+        conn.execute(
+            """
+            INSERT INTO kv_state (key, value_json, updated_at)
+            VALUES (?, ?, ?)
+            ON CONFLICT(key) DO UPDATE SET
+                value_json=excluded.value_json,
+                updated_at=excluded.updated_at
+            """,
+            (key, encoded, now),
+        )
+    return {"key": key, "value": value, "updated_at": now}
+
+
+def get_kv_state(key: str, default: Any = None, db_path: Optional[str] = None) -> Any:
+    """Retrieve a state object from SQLite `kv_state`, or return `default`."""
+    init_db(db_path)
+    with _connect(db_path) as conn:
+        row = conn.execute("SELECT value_json FROM kv_state WHERE key = ?", (key,)).fetchone()
+    if not row:
+        return default
+    try:
+        return json.loads(row["value_json"])
+    except Exception:
+        return default
+
+
+def sync_json_cache_to_db(
+    namespace: str,
+    json_path: str,
+    db_path: Optional[str] = None,
+) -> int:
+    """
+    Import a JSON cache file (`dict` or `list`) into SQLite `cache_entries`.
+    For lists, keys are derived from `id`, `folder_id`, `sha256`, `slug`, or index.
+    Returns count of synced entries.
+    """
+    if not os.path.exists(json_path):
+        return 0
+    with open(json_path, "r", encoding="utf-8") as f:
+        data = json.load(f)
+
+    items: List[Tuple[str, Any]] = []
+    if isinstance(data, dict):
+        # Support {"folders": [...]} / {"products": [...]} / flat {hash: meta}
+        if len(data) == 1 and isinstance(next(iter(data.values())), list):
+            for idx, entry in enumerate(next(iter(data.values()))):
+                key = str(
+                    (entry.get("id") if isinstance(entry, dict) else None)
+                    or (entry.get("folder_id") if isinstance(entry, dict) else None)
+                    or (entry.get("sha256") if isinstance(entry, dict) else None)
+                    or (entry.get("slug") if isinstance(entry, dict) else None)
+                    or idx
+                )
+                items.append((key, entry))
+        else:
+            for k, v in data.items():
+                items.append((str(k), v))
+    elif isinstance(data, list):
+        for idx, entry in enumerate(data):
+            key = str(
+                (entry.get("id") if isinstance(entry, dict) else None)
+                or (entry.get("folder_id") if isinstance(entry, dict) else None)
+                or (entry.get("sha256") if isinstance(entry, dict) else None)
+                or (entry.get("slug") if isinstance(entry, dict) else None)
+                or idx
+            )
+            items.append((key, entry))
+
+    init_db(db_path)
+    now = _utc_now()
+    with _connect(db_path) as conn:
+        for key, value in items:
+            conn.execute(
+                """
+                INSERT INTO cache_entries (namespace, key, value_json, updated_at)
+                VALUES (?, ?, ?, ?)
+                ON CONFLICT(namespace, key) DO UPDATE SET
+                    value_json=excluded.value_json,
+                    updated_at=excluded.updated_at
+                """,
+                (namespace, key, json.dumps(value, ensure_ascii=False), now),
+            )
+    return len(items)
+
+
+def sync_default_caches(db_path: Optional[str] = None) -> Dict[str, int]:
+    """Sync standard BoardStudy JSON caches into SQLite `cache_entries`."""
+    mapping = {
+        "filebird_folders": os.path.join(ROOT_DIR, "data", "filebird_folders.json"),
+        "media_hashes": os.path.join(ROOT_DIR, "data", "media_hashes.json"),
+        "products": os.path.join(ROOT_DIR, "data", "products.json"),
+        "categories": os.path.join(ROOT_DIR, "data", "categories.json"),
+    }
+    counts: Dict[str, int] = {}
+    for ns, path in mapping.items():
+        counts[ns] = sync_json_cache_to_db(ns, path, db_path=db_path)
+    gate_path = os.path.join(ROOT_DIR, "scratch", "task_gate_state.json")
+    if os.path.exists(gate_path):
+        with open(gate_path, "r", encoding="utf-8") as f:
+            set_kv_state("task_gate_state", json.load(f), db_path=db_path)
+    return counts
+
+
+def get_cache_counts(db_path: Optional[str] = None) -> Dict[str, int]:
+    """Return entry counts grouped by cache namespace."""
+    init_db(db_path)
+    with _connect(db_path) as conn:
+        rows = conn.execute(
+            "SELECT namespace, COUNT(*) AS cnt FROM cache_entries GROUP BY namespace"
+        ).fetchall()
+    return {r["namespace"]: int(r["cnt"]) for r in rows}
+
+
+def record_telemetry(
+    command: str,
+    status: str,
+    *,
+    task_ref: str = "",
+    duration_ms: int = 0,
+    retries: int = 0,
+    quality_score: Optional[int] = None,
+    error_message: str = "",
+    meta: Optional[Dict[str, Any]] = None,
+    db_path: Optional[str] = None,
+) -> int:
+    """Append an execution telemetry record to SQLite `run_telemetry`."""
+    init_db(db_path)
+    now = _utc_now()
+    with _connect(db_path) as conn:
+        cur = conn.execute(
+            """
+            INSERT INTO run_telemetry
+                (command, task_ref, status, duration_ms, retries, quality_score, error_message, meta_json, created_at)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                command,
+                task_ref,
+                status,
+                int(duration_ms),
+                int(retries),
+                quality_score,
+                error_message[:500],
+                json.dumps(meta or {}, ensure_ascii=False),
+                now,
+            ),
+        )
+        return int(cur.lastrowid)
+
+
+def get_telemetry_summary(
+    limit: int = 20,
+    command: Optional[str] = None,
+    db_path: Optional[str] = None,
+) -> Dict[str, Any]:
+    """Return recent telemetry runs and aggregate stats by command."""
+    init_db(db_path)
+    with _connect(db_path) as conn:
+        params: List[Any] = []
+        where = ""
+        if command:
+            where = "WHERE command = ?"
+            params.append(command)
+        recent = [
+            dict(r)
+            for r in conn.execute(
+                f"SELECT * FROM run_telemetry {where} ORDER BY id DESC LIMIT ?",
+                (*params, int(limit)),
+            ).fetchall()
+        ]
+        agg = [
+            dict(r)
+            for r in conn.execute(
+                f"""
+                SELECT
+                    command,
+                    COUNT(*) AS runs,
+                    SUM(CASE WHEN status = 'ok' THEN 1 ELSE 0 END) AS ok_count,
+                    SUM(CASE WHEN status != 'ok' THEN 1 ELSE 0 END) AS fail_count,
+                    ROUND(AVG(duration_ms), 1) AS avg_duration_ms,
+                    SUM(retries) AS total_retries,
+                    ROUND(AVG(quality_score), 1) AS avg_quality_score
+                FROM run_telemetry
+                {where}
+                GROUP BY command
+                ORDER BY runs DESC
+                """,
+                tuple(params),
+            ).fetchall()
+        ]
+    return {"summary": agg, "recent": recent}
+
+
+def upsert_site_metric(
+    post_key: str,
+    *,
+    post_id: Optional[int] = None,
+    slug: str = "",
+    title: str = "",
+    post_type: str = "post",
+    seo_score: Optional[int] = None,
+    focus_keyword: str = "",
+    traffic_clicks: int = 0,
+    impressions: int = 0,
+    revenue_inr: float = 0.0,
+    related_product_id: Optional[int] = None,
+    is_404: bool = False,
+    notes: str = "",
+    db_path: Optional[str] = None,
+) -> None:
+    """Insert or update a live-site SEO/traffic/revenue metric row."""
+    init_db(db_path)
+    now = _utc_now()
+    with _connect(db_path) as conn:
+        conn.execute(
+            """
+            INSERT INTO site_metrics (
+                post_key, post_id, slug, title, post_type, seo_score, focus_keyword,
+                traffic_clicks, impressions, revenue_inr, related_product_id, is_404, notes, updated_at
+            )
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            ON CONFLICT(post_key) DO UPDATE SET
+                post_id=COALESCE(excluded.post_id, site_metrics.post_id),
+                slug=CASE WHEN excluded.slug != '' THEN excluded.slug ELSE site_metrics.slug END,
+                title=CASE WHEN excluded.title != '' THEN excluded.title ELSE site_metrics.title END,
+                post_type=excluded.post_type,
+                seo_score=COALESCE(excluded.seo_score, site_metrics.seo_score),
+                focus_keyword=CASE WHEN excluded.focus_keyword != '' THEN excluded.focus_keyword ELSE site_metrics.focus_keyword END,
+                traffic_clicks=MAX(excluded.traffic_clicks, site_metrics.traffic_clicks),
+                impressions=MAX(excluded.impressions, site_metrics.impressions),
+                revenue_inr=MAX(excluded.revenue_inr, site_metrics.revenue_inr),
+                related_product_id=COALESCE(excluded.related_product_id, site_metrics.related_product_id),
+                is_404=MAX(excluded.is_404, site_metrics.is_404),
+                notes=CASE WHEN excluded.notes != '' THEN excluded.notes ELSE site_metrics.notes END,
+                updated_at=excluded.updated_at
+            """,
+            (
+                post_key,
+                post_id,
+                slug,
+                title,
+                post_type,
+                seo_score,
+                focus_keyword,
+                int(traffic_clicks),
+                int(impressions),
+                float(revenue_inr),
+                related_product_id,
+                1 if is_404 else 0,
+                notes,
+                now,
+            ),
+        )
+
+
+def list_site_metrics(db_path: Optional[str] = None) -> List[Dict[str, Any]]:
+    init_db(db_path)
+    with _connect(db_path) as conn:
+        return [dict(r) for r in conn.execute("SELECT * FROM site_metrics ORDER BY updated_at DESC").fetchall()]
+
+
+def db_integrity_check(db_path: Optional[str] = None) -> Dict[str, Any]:
+    """Run SQLite PRAGMA integrity_check and return table counts."""
+    path = db_path or DEFAULT_DB_PATH
+    if not os.path.exists(path):
+        return {"ok": False, "path": path, "integrity": "missing", "tables": {}}
+    init_db(path)
+    tables: Dict[str, int] = {}
+    with _connect(path) as conn:
+        result = conn.execute("PRAGMA integrity_check;").fetchone()
+        integrity = str(result[0]) if result else "unknown"
+        for tbl in (
+            "sources",
+            "source_files",
+            "task_context",
+            "audit_findings",
+            "content_items",
+            "kv_state",
+            "cache_entries",
+            "run_telemetry",
+            "site_metrics",
+            "suggestions",
+        ):
+            row = conn.execute(f"SELECT COUNT(*) AS cnt FROM {tbl}").fetchone()
+            tables[tbl] = int(row["cnt"])
+    return {"ok": integrity.lower() == "ok", "path": path, "integrity": integrity, "tables": tables}
+
+
+# ---------------------------------------------------------------------------
+# Learning Loop Suggestions & Feedback Weights
+# ---------------------------------------------------------------------------
+
+def upsert_suggestion(
+    suggestion_key: str,
+    category: str,
+    title: str,
+    action: str,
+    *,
+    evidence: Optional[Dict[str, Any]] = None,
+    impact_score: int = 50,
+    db_path: Optional[str] = None,
+) -> Dict[str, Any]:
+    """
+    Insert a new suggestion or update an existing *pending* suggestion.
+    Never overwrites `approved` or `dismissed` suggestions so user choices stick.
+    """
+    init_db(db_path)
+    now = _utc_now()
+    ev_json = json.dumps(evidence or {}, ensure_ascii=False)
+    with _connect(db_path) as conn:
+        existing = conn.execute(
+            "SELECT * FROM suggestions WHERE suggestion_key = ?",
+            (suggestion_key,),
+        ).fetchone()
+        if existing:
+            if existing["status"] == "pending":
+                conn.execute(
+                    """
+                    UPDATE suggestions
+                    SET category=?, title=?, action=?, evidence_json=?, impact_score=?
+                    WHERE suggestion_key=?
+                    """,
+                    (category, title, action, ev_json, int(impact_score), suggestion_key),
+                )
+            row = conn.execute(
+                "SELECT * FROM suggestions WHERE suggestion_key = ?",
+                (suggestion_key,),
+            ).fetchone()
+            return {"created": False, "suggestion": dict(row)}
+
+        conn.execute(
+            """
+            INSERT INTO suggestions
+                (suggestion_key, category, title, action, evidence_json, impact_score, status, created_at)
+            VALUES (?, ?, ?, ?, ?, ?, 'pending', ?)
+            """,
+            (suggestion_key, category, title, action, ev_json, int(impact_score), now),
+        )
+        row = conn.execute(
+            "SELECT * FROM suggestions WHERE suggestion_key = ?",
+            (suggestion_key,),
+        ).fetchone()
+    return {"created": True, "suggestion": dict(row)}
+
+
+def list_suggestions(
+    *,
+    status: Optional[str] = "pending",
+    limit: int = 20,
+    db_path: Optional[str] = None,
+) -> List[Dict[str, Any]]:
+    init_db(db_path)
+    with _connect(db_path) as conn:
+        if status and status.lower() != "all":
+            rows = conn.execute(
+                "SELECT * FROM suggestions WHERE status = ? ORDER BY impact_score DESC, id ASC LIMIT ?",
+                (status.lower(), int(limit)),
+            ).fetchall()
+        else:
+            rows = conn.execute(
+                "SELECT * FROM suggestions ORDER BY impact_score DESC, id ASC LIMIT ?",
+                (int(limit),),
+            ).fetchall()
+    out: List[Dict[str, Any]] = []
+    for r in rows:
+        item = dict(r)
+        try:
+            item["evidence"] = json.loads(item.get("evidence_json") or "{}")
+        except Exception:
+            item["evidence"] = {}
+        out.append(item)
+    return out
+
+
+def resolve_suggestion(
+    suggestion_id: int,
+    status: str,
+    *,
+    db_path: Optional[str] = None,
+) -> Optional[Dict[str, Any]]:
+    """Mark a suggestion as `approved` or `dismissed` and return the updated row."""
+    norm = status.strip().lower()
+    if norm not in {"approved", "dismissed", "pending"}:
+        raise ValueError(f"Invalid suggestion status: {status}")
+    init_db(db_path)
+    now = _utc_now() if norm != "pending" else ""
+    with _connect(db_path) as conn:
+        cur = conn.execute(
+            "UPDATE suggestions SET status = ?, resolved_at = ? WHERE id = ?",
+            (norm, now, int(suggestion_id)),
+        )
+        if cur.rowcount == 0:
+            return None
+        row = conn.execute("SELECT * FROM suggestions WHERE id = ?", (int(suggestion_id),)).fetchone()
+    item = dict(row)
+    try:
+        item["evidence"] = json.loads(item.get("evidence_json") or "{}")
+    except Exception:
+        item["evidence"] = {}
+    return item
+
+
+def get_category_feedback_weights(db_path: Optional[str] = None) -> Dict[str, float]:
+    """
+    Compute learned priority multiplier per suggestion category from past user choices:
+    - approved raises weight slightly (up to 1.35)
+    - dismissed lowers weight slightly (down to 0.65)
+    """
+    init_db(db_path)
+    with _connect(db_path) as conn:
+        rows = conn.execute(
+            """
+            SELECT
+                category,
+                SUM(CASE WHEN status = 'approved' THEN 1 ELSE 0 END) AS approved_cnt,
+                SUM(CASE WHEN status = 'dismissed' THEN 1 ELSE 0 END) AS dismissed_cnt
+            FROM suggestions
+            GROUP BY category
+            """
+        ).fetchall()
+    weights: Dict[str, float] = {}
+    for r in rows:
+        app = int(r["approved_cnt"] or 0)
+        dis = int(r["dismissed_cnt"] or 0)
+        total = app + dis
+        if total == 0:
+            weights[r["category"]] = 1.0
+            continue
+        delta = (app - dis) / (total + 2.0)  # Laplace-smoothed
+        weights[r["category"]] = round(max(0.65, min(1.35, 1.0 + 0.5 * delta)), 2)
+    return weights

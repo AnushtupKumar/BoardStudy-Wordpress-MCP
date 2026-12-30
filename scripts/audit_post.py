@@ -9,9 +9,10 @@ import json
 import os
 import re
 import sys
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Optional
 
 from scripts.math_builder import find_raw_latex_collisions, verify_formula_accuracy
+from scripts.playbook_ops import check_deliverable_text, check_related_product
 
 AI_RED_FLAGS = [
     "delve into",
@@ -46,6 +47,8 @@ def _count_intro_paragraphs(content: str) -> int:
 def audit_post_content(
     post_data: Dict[str, Any],
     allow_publish: bool = False,
+    extraction_report: Optional[Dict[str, Any]] = None,
+    confirm_verified: bool = False,
 ) -> Dict[str, Any]:
     """
     Audits a post payload or WordPress post object against GEMINI.md guidelines.
@@ -190,11 +193,53 @@ def audit_post_content(
     if not featured_media:
         seo_warnings.append("No featured_media banner attachment ID set.")
         score -= 5
-    if not (meta.get("related_product") or post_data.get("related_product")):
+    rel_meta = meta.get("related_product")
+    rel_top = post_data.get("related_product")
+    rel_val = rel_meta if (rel_meta is not None and str(rel_meta).strip() != "") else rel_top
+    placeholder_err = check_related_product(rel_val) if (rel_val is not None and str(rel_val).strip() != "") else None
+    if placeholder_err:
+        issues.append(placeholder_err)
+        checks["related_product"] = "FAIL"
+        score -= 10
+    elif not rel_val:
         seo_warnings.append("No related_product WooCommerce ID linked.")
+        checks["related_product"] = "WARN"
         score -= 5
+    else:
+        checks["related_product"] = "PASS"
     checks["seo_metadata"] = "PASS" if not seo_warnings else "WARN"
     warnings.extend(seo_warnings)
+
+    # 8b. Executable Playbook Rules (Rule #3 / Rule #6) on visible text only
+    visible_text = re.sub(r"<!--.*?-->", " ", content, flags=re.DOTALL)
+    visible_text = re.sub(r"<[^>]+>", " ", visible_text)
+    pb_check = check_deliverable_text(f"{excerpt}\n{visible_text}", context="post content/excerpt")
+    checks["playbook_rules"] = "PASS" if pb_check["ok"] else "WARN"
+    if not pb_check["ok"]:
+        warnings.extend(pb_check["issues"])
+        score -= 5
+
+    # 9. Extraction Anomaly Verification Gate (optional report before writing post)
+    if extraction_report is not None:
+        ext_anomalies = extraction_report.get("anomalies") or []
+        ext_blockers = [a for a in ext_anomalies if a.get("severity") == "blocker"]
+        ext_verified = bool(extraction_report.get("ai_verified")) or confirm_verified
+        if ext_verified:
+            checks["extraction_verified"] = "PASS"
+        elif ext_blockers:
+            checks["extraction_verified"] = "FAIL"
+            for a in ext_blockers:
+                issues.append(f"Unverified extraction blocker [{a.get('code')}]: {a.get('message')}")
+            score -= 15
+        elif ext_anomalies:
+            checks["extraction_verified"] = "FAIL"
+            issues.append(
+                f"Extraction report has {len(ext_anomalies)} unverified anomaly warning(s). "
+                "Review anomalies and re-run with ai_verified=true or --confirm-verified."
+            )
+            score -= 10
+        else:
+            checks["extraction_verified"] = "PASS"
 
     score = max(0, min(100, score))
     passed = len(issues) == 0
@@ -231,6 +276,10 @@ def format_audit_report(report: Dict[str, Any]) -> str:
         f"  [{report['checks'].get('math_accuracy', 'N/A'):<4}] Math Formulas:     Accuracy & raw-LaTeX check",
         f"  [{report['checks'].get('seo_metadata', 'N/A'):<4}] SEO Metadata:      Excerpt, Rank Math & related_product",
     ]
+    if "extraction_verified" in report["checks"]:
+        lines.append(
+            f"  [{report['checks']['extraction_verified']:<4}] AI Anomaly Check:  Extraction report verification gate"
+        )
 
     if report["issues"]:
         lines.append("-" * 65)
@@ -253,6 +302,8 @@ def main() -> None:
     parser.add_argument("file", help="Path to post payload JSON file")
     parser.add_argument("--json", action="store_true", help="Output structured JSON report")
     parser.add_argument("--allow-publish", action="store_true", help="Allow non-draft status")
+    parser.add_argument("--extraction-report", default=None, help="Path to extraction report JSON for anomaly gate")
+    parser.add_argument("--confirm-verified", action="store_true", help="Confirm AI has reviewed extraction anomalies")
     args = parser.parse_args()
 
     if not os.path.exists(args.file):
@@ -262,7 +313,20 @@ def main() -> None:
     with open(args.file, "r", encoding="utf-8") as f:
         data = json.load(f)
 
-    rep = audit_post_content(data, allow_publish=args.allow_publish)
+    ext_report = None
+    if args.extraction_report:
+        if not os.path.exists(args.extraction_report):
+            print(f"Error: Extraction report not found {args.extraction_report}", file=sys.stderr)
+            sys.exit(2)
+        with open(args.extraction_report, "r", encoding="utf-8") as f:
+            ext_report = json.load(f)
+
+    rep = audit_post_content(
+        data,
+        allow_publish=args.allow_publish,
+        extraction_report=ext_report,
+        confirm_verified=args.confirm_verified,
+    )
     if args.json:
         print(json.dumps(rep, indent=2, ensure_ascii=False))
     else:

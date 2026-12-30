@@ -35,6 +35,66 @@
       "latex": "F = ma",
       "mathml": "<mrow><mi>F</mi><mo>=</mo><mi>m</mi><mi>a</mi></mrow>",
       "desc": "Net force equals mass times acceleration for a body of constant mass."
+    },
+    {
+      "topic": "Linear Momentum",
+      "latex": "\\vec{p} = m \\vec{v}",
+      "mathml": "<mrow><mover><mrow><mi>p</mi></mrow><mo stretchy=\"true\">&#x02192;</mo></mover><mo>&#x0003D;</mo><mi>m</mi><mover><mrow><mi>v</mi></mrow><mo stretchy=\"true\">&#x02192;</mo></mover></mrow>",
+      "desc": "Product of a body's mass m and its velocity vector v."
+    },
+    {
+      "topic": "Newton's Second Law of Motion",
+      "latex": "\\vec{F} = \\frac{d\\vec{p}}{dt} = m \\vec{a}",
+      "mathml": "<mrow><mover><mrow><mi>F</mi></mrow><mo stretchy=\"true\">&#x02192;</mo></mover><mo>&#x0003D;</mo><mfrac><mrow><mi>d</mi><mover><mrow><mi>p</mi></mrow><mo stretchy=\"true\">&#x02192;</mo></mover></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>&#x0003D;</mo><mi>m</mi><mover><mrow><mi>a</mi></mrow><mo stretchy=\"true\">&#x02192;</mo></mover></mrow>",
+      "desc": "Net external force equals the rate of change of momentum, reducing to mass m times acceleration a when mass is constant."
+    },
+    {
+      "topic": "Impulse-Momentum Theorem",
+      "latex": "\\vec{J} = \\vec{F}_{\\text{avg}} \\Delta t = \\Delta \\vec{p}",
+      "mathml": "<mrow><mover><mrow><mi>J</mi></mrow><mo stretchy=\"true\">&#x02192;</mo></mover><mo>&#x0003D;</mo><msub><mover><mrow><mi>F</mi></mrow><mo stretchy=\"true\">&#x02192;</mo></mover><mrow><mtext>avg</mtext></mrow></msub><mi>&#x00394;</mi><mi>t</mi><mo>&#x0003D;</mo><mi>&#x00394;</mi><mover><mrow><mi>p</mi></mrow><mo stretchy=\"true\">&#x02192;</mo></mover></mrow>",
+      "desc": "Impulse J delivered by average net force F_avg over duration Delta t equals the total change in linear momentum."
+    },
+    {
+      "topic": "Conservation of Linear Momentum",
+      "latex": "m_1 \\vec{u}_1 + m_2 \\vec{u}_2 = m_1 \\vec{v}_1 + m_2 \\vec{v}_2",
+      "mathml": "<mrow><msub><mi>m</mi><mn>1</mn></msub><msub><mover><mrow><mi>u</mi></mrow><mo stretchy=\"true\">&#x02192;</mo></mover><mn>1</mn></msub><mo>&#x0002B;</mo><msub><mi>m</mi><mn>2</mn></msub><msub><mover><mrow><mi>u</mi></mrow><mo stretchy=\"true\">&#x02192;</mo></mover><mn>2</mn></msub><mo>&#x0003D;</mo><msub><mi>m</mi><mn>1</mn></msub><msub><mover><mrow><mi>v</mi></mrow><mo stretchy=\"true\">&#x02192;</mo></mover><mn>1</mn></msub><mo>&#x0002B;</mo><msub><mi>m</mi><mn>2</mn></msub><msub><mover><mrow><mi>v</mi></mrow><mo stretchy=\"true\">&#x02192;</mo></mover><mn>2</mn></msub></mrow>",
+      "desc": "Total momentum before and after interaction remains constant for an isolated two-body system with zero net external force."
+    },
+    {
+      "topic": "Limiting Static Friction",
+      "latex": "f_{s,\\max} = \\mu_s N",
+      "mathml": "<mrow><msub><mi>f</mi><mrow><mi>s</mi><mo>&#x0002C;</mo><mo>max</mo></mrow></msub><mo>&#x0003D;</mo><msub><mi>&#x003BC;</mi><mi>s</mi></msub><mi>N</mi></mrow>",
+      "desc": "Maximum static frictional force opposing impending relative motion, proportional to normal reaction N with coefficient mu_s."
+    },
+    {
+      "topic": "Kinetic Friction",
+      "latex": "f_k = \\mu_k N",
+      "mathml": "<mrow><msub><mi>f</mi><mi>k</mi></msub><mo>&#x0003D;</mo><msub><mi>&#x003BC;</mi><mi>k</mi></msub><mi>N</mi></mrow>",
+      "desc": "Frictional force opposing ongoing relative sliding motion, proportional to normal reaction N with coefficient mu_k."
+    },
+    {
+      "topic": "Angle of Friction",
+      "latex": "\\tan\\theta_s = \\mu_s",
+      "mathml": "<mrow><mi>tan</mi><msub><mi>&#x003B8;</mi><mi>s</mi></msub><mo>&#x0003D;</mo><msub><mi>&#x003BC;</mi><mi>s</mi></msub></mrow>",
+      "desc": "Relates coefficient of static friction mu_s to the limiting angle theta_s of the resultant contact force (also equals angle of repose)."
+    },
+    {
+      "topic": "Centripetal Force",
+      "latex": "F_c = \\frac{m v^2}{R}",
+      "mathml": "<mrow><msub><mi>F</mi><mi>c</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mi>m</mi><msup><mi>v</mi><mn>2</mn></msup></mrow><mrow><mi>R</mi></mrow></mfrac></mrow>",
+      "desc": "Net radially inward force required to keep a body of mass m moving at speed v on a circular path of radius R."
+    },
+    {
+      "topic": "Maximum Speed on Level Circular Road",
+      "latex": "v_{\\max} = \\sqrt{\\mu_s R g}",
+      "mathml": "<mrow><msub><mi>v</mi><mrow><mo>max</mo></mrow></msub><mo>&#x0003D;</mo><msqrt><mrow><msub><mi>&#x003BC;</mi><mi>s</mi></msub><mi>R</mi><mi>g</mi></mrow></msqrt></mrow>",
+      "desc": "Highest safe speed without skidding on a flat circular curve of radius R with static friction coefficient mu_s."
+    },
+    {
+      "topic": "Maximum Safe Speed on Banked Road",
+      "latex": "v_{\\max} = \\sqrt{R g \\frac{\\mu_s + \\tan\\theta}{1 - \\mu_s \\tan\\theta}}",
+      "mathml": "<mrow><msub><mi>v</mi><mrow><mo>max</mo></mrow></msub><mo>&#x0003D;</mo><msqrt><mrow><mi>R</mi><mi>g</mi><mfrac><mrow><msub><mi>&#x003BC;</mi><mi>s</mi></msub><mo>&#x0002B;</mo><mi>tan</mi><mi>&#x003B8;</mi></mrow><mrow><mn>1</mn><mo>&#x02212;</mo><msub><mi>&#x003BC;</mi><mi>s</mi></msub><mi>tan</mi><mi>&#x003B8;</mi></mrow></mfrac></mrow></msqrt></mrow>",
+      "desc": "Maximum safe speed on a circular curve of radius R banked at angle theta with static friction mu_s (valid for mu_s tan theta < 1; reduces to sqrt(Rg tan theta) when mu_s = 0)."
     }
   ],
   "kinematics": [
@@ -43,6 +103,1182 @@
       "latex": "v = u + at, \\quad s = ut + \\frac{1}{2}at^2, \\quad v^2 - u^2 = 2as",
       "mathml": "<mrow><mi>v</mi><mo>=</mo><mi>u</mi><mo>+</mo><mi>a</mi><mi>t</mi><mo separator=\"true\">,</mo><mspace width=\"1em\"></mspace><mi>s</mi><mo>=</mo><mi>u</mi><mi>t</mi><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>a</mi><msup><mi>t</mi><mn>2</mn></msup><mo separator=\"true\">,</mo><mspace width=\"1em\"></mspace><msup><mi>v</mi><mn>2</mn></msup><mo>−</mo><msup><mi>u</mi><mn>2</mn></msup><mo>=</mo><mn>2</mn><mi>a</mi><mi>s</mi></mrow>",
       "desc": "Standard kinematic equations for constant acceleration a."
+    }
+  ],
+  "describing_motion_around_us": [
+    {
+      "topic": "Displacement",
+      "latex": "s = x_f - x_i",
+      "mathml": "<mrow><mi>s</mi><mo>&#x0003D;</mo><msub><mi>x</mi><mi>f</mi></msub><mo>&#x02212;</mo><msub><mi>x</mi><mi>i</mi></msub></mrow>",
+      "desc": "Net change in position of an object from initial position x_i to final position x_f along a straight line (SI unit: m)."
+    },
+    {
+      "topic": "Average Speed",
+      "latex": "v_{\\text{avg}} = \\frac{d}{t}",
+      "mathml": "<mrow><msub><mi>v</mi><mrow><mtext>avg</mtext></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><mi>d</mi></mrow><mrow><mi>t</mi></mrow></mfrac></mrow>",
+      "desc": "Total path distance d (m) travelled divided by the total time taken t (s), giving a scalar quantity (SI unit: m/s)."
+    },
+    {
+      "topic": "Average Velocity",
+      "latex": "\\bar{v} = \\frac{s}{t}",
+      "mathml": "<mrow><mover><mrow><mi>v</mi></mrow><mo stretchy=\"true\">&#x000AF;</mo></mover><mo>&#x0003D;</mo><mfrac><mrow><mi>s</mi></mrow><mrow><mi>t</mi></mrow></mfrac></mrow>",
+      "desc": "Total displacement s (m) divided by the total time interval t (s), directed along the displacement (SI unit: m/s)."
+    },
+    {
+      "topic": "Average Velocity for Uniform Acceleration",
+      "latex": "v_{\\text{avg}} = \\frac{u + v}{2}",
+      "mathml": "<mrow><msub><mi>v</mi><mrow><mtext>avg</mtext></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><mi>u</mi><mo>&#x0002B;</mo><mi>v</mi></mrow><mrow><mn>2</mn></mrow></mfrac></mrow>",
+      "desc": "Arithmetic mean of initial velocity u and final velocity v (m/s), valid only for straight-line motion with constant acceleration."
+    },
+    {
+      "topic": "Acceleration",
+      "latex": "a = \\frac{v - u}{t}",
+      "mathml": "<mrow><mi>a</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>v</mi><mo>&#x02212;</mo><mi>u</mi></mrow><mrow><mi>t</mi></mrow></mfrac></mrow>",
+      "desc": "Rate of change of velocity from initial velocity u to final velocity v (m/s) over time t (s), negative for retardation (SI unit: m/s²)."
+    },
+    {
+      "topic": "First Equation of Motion",
+      "latex": "v = u + at",
+      "mathml": "<mrow><mi>v</mi><mo>&#x0003D;</mo><mi>u</mi><mo>&#x0002B;</mo><mi>a</mi><mi>t</mi></mrow>",
+      "desc": "Gives final velocity v (m/s) from initial velocity u (m/s), constant acceleration a (m/s²), and elapsed time t (s) in straight-line motion."
+    },
+    {
+      "topic": "Second Equation of Motion",
+      "latex": "s = ut + \\frac{1}{2}at^2",
+      "mathml": "<mrow><mi>s</mi><mo>&#x0003D;</mo><mi>u</mi><mi>t</mi><mo>&#x0002B;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi>a</mi><msup><mi>t</mi><mn>2</mn></msup></mrow>",
+      "desc": "Gives displacement s (m) after time t (s) for an object moving in a straight line with initial velocity u (m/s) and constant acceleration a (m/s²)."
+    },
+    {
+      "topic": "Third Equation of Motion",
+      "latex": "v^2 - u^2 = 2as",
+      "mathml": "<mrow><msup><mi>v</mi><mn>2</mn></msup><mo>&#x02212;</mo><msup><mi>u</mi><mn>2</mn></msup><mo>&#x0003D;</mo><mn>2</mn><mi>a</mi><mi>s</mi></mrow>",
+      "desc": "Time-independent relation linking final velocity v (m/s), initial velocity u (m/s), constant acceleration a (m/s²), and displacement s (m)."
+    },
+    {
+      "topic": "Distance for Uniform Speed",
+      "latex": "d = vt",
+      "mathml": "<mrow><mi>d</mi><mo>&#x0003D;</mo><mi>v</mi><mi>t</mi></mrow>",
+      "desc": "Distance d (m) covered by an object moving with constant speed v (m/s) over a time interval t (s)."
+    },
+    {
+      "topic": "Speed in Uniform Circular Motion",
+      "latex": "v = \\frac{2\\pi r}{T}",
+      "mathml": "<mrow><mi>v</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>2</mn><mi>&#x003C0;</mi><mi>r</mi></mrow><mrow><mi>T</mi></mrow></mfrac></mrow>",
+      "desc": "Constant speed v (m/s) of an object completing one full revolution along a circle of radius r (m) in time period T (s)."
+    }
+  ],
+  "how_forces_affect_motion": [
+    {
+      "topic": "Net Force in Same Direction",
+      "latex": "F_{\\text{net}} = F_1 + F_2",
+      "mathml": "<mrow><msub><mi>F</mi><mrow><mtext>net</mtext></mrow></msub><mo>&#x0003D;</mo><msub><mi>F</mi><mn>1</mn></msub><mo>&#x0002B;</mo><msub><mi>F</mi><mn>2</mn></msub></mrow>",
+      "desc": "Resultant force magnitude when two collinear forces F_1 and F_2 (N) act in the same direction along a straight line."
+    },
+    {
+      "topic": "Net Force in Opposite Directions",
+      "latex": "F_{\\text{net}} = F_1 - F_2",
+      "mathml": "<mrow><msub><mi>F</mi><mrow><mtext>net</mtext></mrow></msub><mo>&#x0003D;</mo><msub><mi>F</mi><mn>1</mn></msub><mo>&#x02212;</mo><msub><mi>F</mi><mn>2</mn></msub></mrow>",
+      "desc": "Resultant force when collinear forces F_1 and F_2 (N) act in opposite directions, taking the direction of F_1 as positive."
+    },
+    {
+      "topic": "Linear Momentum",
+      "latex": "p = mv",
+      "mathml": "<mrow><mi>p</mi><mo>&#x0003D;</mo><mi>m</mi><mi>v</mi></mrow>",
+      "desc": "Product of mass m (kg) and velocity v (m/s), pointing in the direction of velocity (SI unit: kg·m/s)."
+    },
+    {
+      "topic": "Newton's Second Law (Momentum Form)",
+      "latex": "F = \\frac{m(v - u)}{t}",
+      "mathml": "<mrow><mi>F</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>m</mi><mo stretchy=\"false\">&#x00028;</mo><mi>v</mi><mo>&#x02212;</mo><mi>u</mi><mo stretchy=\"false\">&#x00029;</mo></mrow><mrow><mi>t</mi></mrow></mfrac></mrow>",
+      "desc": "Net unbalanced external force F (N) equals the rate of change of momentum of a constant mass m (kg) from velocity u to v (m/s) in time t (s)."
+    },
+    {
+      "topic": "Newton's Second Law of Motion",
+      "latex": "F = ma",
+      "mathml": "<mrow><mi>F</mi><mo>&#x0003D;</mo><mi>m</mi><mi>a</mi></mrow>",
+      "desc": "Net unbalanced external force F (N) acting on a body of constant mass m (kg) equals mass times resulting acceleration a (m/s²)."
+    },
+    {
+      "topic": "Newton's Third Law of Motion",
+      "latex": "F_{AB} = -F_{BA}",
+      "mathml": "<mrow><msub><mi>F</mi><mrow><mi>A</mi><mi>B</mi></mrow></msub><mo>&#x0003D;</mo><mo>&#x02212;</mo><msub><mi>F</mi><mrow><mi>B</mi><mi>A</mi></mrow></msub></mrow>",
+      "desc": "Force exerted by body A on body B (F_AB) is equal in magnitude and opposite in direction to the force exerted by body B on body A (F_BA), acting on different bodies."
+    },
+    {
+      "topic": "Weight (Gravitational Force near Earth)",
+      "latex": "W = mg",
+      "mathml": "<mrow><mi>W</mi><mo>&#x0003D;</mo><mi>m</mi><mi>g</mi></mrow>",
+      "desc": "Downward gravitational force W (N) on an object of mass m (kg) near Earth's surface, where g is approximately 9.8 m/s²."
+    },
+    {
+      "topic": "Law of Conservation of Momentum",
+      "latex": "m_1 u_1 + m_2 u_2 = m_1 v_1 + m_2 v_2",
+      "mathml": "<mrow><msub><mi>m</mi><mn>1</mn></msub><msub><mi>u</mi><mn>1</mn></msub><mo>&#x0002B;</mo><msub><mi>m</mi><mn>2</mn></msub><msub><mi>u</mi><mn>2</mn></msub><mo>&#x0003D;</mo><msub><mi>m</mi><mn>1</mn></msub><msub><mi>v</mi><mn>1</mn></msub><mo>&#x0002B;</mo><msub><mi>m</mi><mn>2</mn></msub><msub><mi>v</mi><mn>2</mn></msub></mrow>",
+      "desc": "Total momentum of two interacting bodies of masses m_1 and m_2 (kg) with initial velocities u_1, u_2 equals their total momentum with final velocities v_1, v_2 (m/s) when no net external force acts."
+    },
+    {
+      "topic": "Acceleration of a Connected System",
+      "latex": "a = \\frac{F_{\\text{ext}}}{m_1 + m_2}",
+      "mathml": "<mrow><mi>a</mi><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>F</mi><mrow><mtext>ext</mtext></mrow></msub></mrow><mrow><msub><mi>m</mi><mn>1</mn></msub><mo>&#x0002B;</mo><msub><mi>m</mi><mn>2</mn></msub></mrow></mfrac></mrow>",
+      "desc": "Common acceleration a (m/s²) of two connected bodies of masses m_1 and m_2 (kg) pulled or pushed together by a net external force F_ext (N) along the line of motion."
+    }
+  ],
+  "work_energy_and_simple_machines": [
+    {
+      "topic": "Work Done by a Constant Force",
+      "latex": "W = Fs",
+      "mathml": "<mrow><mi>W</mi><mo>&#x0003D;</mo><mi>F</mi><mi>s</mi></mrow>",
+      "desc": "Work W (J) done when a constant force F (N) displaces an object by s (m) along the same direction as the force (negative if opposite, zero if perpendicular or s = 0)."
+    },
+    {
+      "topic": "Kinetic Energy",
+      "latex": "K = \\frac{1}{2}mv^2",
+      "mathml": "<mrow><mi>K</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi>m</mi><msup><mi>v</mi><mn>2</mn></msup></mrow>",
+      "desc": "Translational energy K (J) possessed by a body of mass m (kg) moving with speed v (m/s)."
+    },
+    {
+      "topic": "Gravitational Potential Energy",
+      "latex": "U = mgh",
+      "mathml": "<mrow><mi>U</mi><mo>&#x0003D;</mo><mi>m</mi><mi>g</mi><mi>h</mi></mrow>",
+      "desc": "Gravitational potential energy U (J) stored by an object of mass m (kg) at vertical height h (m) above a reference level near Earth's surface (g ≈ 9.8 m/s²)."
+    },
+    {
+      "topic": "Work-Energy Theorem",
+      "latex": "W_{\\text{net}} = \\frac{1}{2}mv^2 - \\frac{1}{2}mu^2",
+      "mathml": "<mrow><msub><mi>W</mi><mrow><mtext>net</mtext></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi>m</mi><msup><mi>v</mi><mn>2</mn></msup><mo>&#x02212;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi>m</mi><msup><mi>u</mi><mn>2</mn></msup></mrow>",
+      "desc": "Net work W_net (J) done by all forces on an object of mass m (kg) equals its change in kinetic energy from initial speed u to final speed v (m/s)."
+    },
+    {
+      "topic": "Conservation of Mechanical Energy",
+      "latex": "K_i + U_i = K_f + U_f",
+      "mathml": "<mrow><msub><mi>K</mi><mi>i</mi></msub><mo>&#x0002B;</mo><msub><mi>U</mi><mi>i</mi></msub><mo>&#x0003D;</mo><msub><mi>K</mi><mi>f</mi></msub><mo>&#x0002B;</mo><msub><mi>U</mi><mi>f</mi></msub></mrow>",
+      "desc": "Total mechanical energy (sum of kinetic energy K and potential energy U, in J) remains constant between initial (i) and final (f) states when friction and air resistance are absent."
+    },
+    {
+      "topic": "Power",
+      "latex": "P = \\frac{W}{t}",
+      "mathml": "<mrow><mi>P</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>W</mi></mrow><mrow><mi>t</mi></mrow></mfrac></mrow>",
+      "desc": "Rate at which work W (J) is done or energy is transferred over time t (s), measured in watts (1 W = 1 J/s; 1 hp = 746 W)."
+    },
+    {
+      "topic": "Mechanical Advantage",
+      "latex": "\\text{MA} = \\frac{F_L}{F_E}",
+      "mathml": "<mrow><mtext>MA</mtext><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>F</mi><mi>L</mi></msub></mrow><mrow><msub><mi>F</mi><mi>E</mi></msub></mrow></mfrac></mrow>",
+      "desc": "Dimensionless ratio of the load force F_L (N) overcome by a simple machine to the effort force F_E (N) applied to it."
+    },
+    {
+      "topic": "Mechanical Advantage of an Inclined Plane",
+      "latex": "\\text{MA} = \\frac{L}{h}",
+      "mathml": "<mrow><mtext>MA</mtext><mo>&#x0003D;</mo><mfrac><mrow><mi>L</mi></mrow><mrow><mi>h</mi></mrow></mfrac></mrow>",
+      "desc": "Ideal mechanical advantage of a frictionless inclined plane equal to slope length L (m) divided by vertical height h (m), with L > h."
+    },
+    {
+      "topic": "Mechanical Advantage of a Lever",
+      "latex": "\\text{MA} = \\frac{d_E}{d_L}",
+      "mathml": "<mrow><mtext>MA</mtext><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>d</mi><mi>E</mi></msub></mrow><mrow><msub><mi>d</mi><mi>L</mi></msub></mrow></mfrac></mrow>",
+      "desc": "Ideal mechanical advantage of a balanced lever equal to effort arm length d_E (m) divided by load arm length d_L (m), both measured from the fulcrum."
+    },
+    {
+      "topic": "Efficiency of a Machine",
+      "latex": "\\eta = \\frac{W_{\\text{out}}}{W_{\\text{in}}} \\times 100\\%",
+      "mathml": "<mrow><mi>&#x003B7;</mi><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>W</mi><mrow><mtext>out</mtext></mrow></msub></mrow><mrow><msub><mi>W</mi><mrow><mtext>in</mtext></mrow></msub></mrow></mfrac><mo>&#x000D7;</mo><mn>100</mn><mi>&#x00025;</mi></mrow>",
+      "desc": "Percentage ratio of useful work output W_out (J) to total work input W_in (J) for a real machine, always less than 100% due to friction."
+    }
+  ],
+  "sound_waves": [
+    {
+      "topic": "Frequency from Time Period",
+      "latex": "\\nu = \\frac{1}{T}",
+      "mathml": "<mrow><mi>&#x003BD;</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>T</mi></mrow></mfrac></mrow>",
+      "desc": "Frequency ν (Hz) of a sound wave equals the number of complete oscillations per second, which is the reciprocal of time period T (s)."
+    },
+    {
+      "topic": "Time Period from Frequency",
+      "latex": "T = \\frac{1}{\\nu}",
+      "mathml": "<mrow><mi>T</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>&#x003BD;</mi></mrow></mfrac></mrow>",
+      "desc": "Time period T (s) taken to complete one vibration equals the reciprocal of the wave frequency ν (Hz)."
+    },
+    {
+      "topic": "Wave Speed (Wavelength and Frequency)",
+      "latex": "v = \\lambda \\nu",
+      "mathml": "<mrow><mi>v</mi><mo>&#x0003D;</mo><mi>&#x003BB;</mi><mi>&#x003BD;</mi></mrow>",
+      "desc": "Speed v (m/s) of a sound wave in a given medium equals the product of its wavelength λ (m) and frequency ν (Hz)."
+    },
+    {
+      "topic": "Wave Speed (Wavelength and Time Period)",
+      "latex": "v = \\frac{\\lambda}{T}",
+      "mathml": "<mrow><mi>v</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>&#x003BB;</mi></mrow><mrow><mi>T</mi></mrow></mfrac></mrow>",
+      "desc": "Speed v (m/s) of a sound wave equals the distance of one wavelength λ (m) divided by one time period T (s)."
+    },
+    {
+      "topic": "Distance Travelled by Sound",
+      "latex": "d = vt",
+      "mathml": "<mrow><mi>d</mi><mo>&#x0003D;</mo><mi>v</mi><mi>t</mi></mrow>",
+      "desc": "Direct path distance d (m) travelled by a sound wave moving at constant speed v (m/s) through a uniform medium in time t (s)."
+    },
+    {
+      "topic": "Echo and SONAR Distance",
+      "latex": "d = \\frac{vt}{2}",
+      "mathml": "<mrow><mi>d</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>v</mi><mi>t</mi></mrow><mrow><mn>2</mn></mrow></mfrac></mrow>",
+      "desc": "One-way distance d (m) to a reflecting surface when a sound wave of speed v (m/s) returns as an echo after a total round-trip time t (s)."
+    },
+    {
+      "topic": "Minimum Distance for a Distinct Echo",
+      "latex": "d_{\\text{min}} = \\frac{v t_p}{2}",
+      "mathml": "<mrow><msub><mi>d</mi><mrow><mtext>min</mtext></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><mi>v</mi><msub><mi>t</mi><mi>p</mi></msub></mrow><mrow><mn>2</mn></mrow></mfrac></mrow>",
+      "desc": "Minimum distance d_min (m) to hear a distinct echo, using speed of sound v (≈ 344 m/s in air at 22 °C) and persistence of hearing t_p = 0.1 s (giving about 17.2 m)."
+    }
+  ],
+  "light_reflection_and_refraction": [
+    {
+      "topic": "Law of Reflection",
+      "latex": "i = r",
+      "mathml": "<mrow><mi>i</mi><mo>&#x0003D;</mo><mi>r</mi></mrow>",
+      "desc": "For a smooth reflecting surface, the angle of incidence i equals the angle of reflection r, both measured from the normal."
+    },
+    {
+      "topic": "Focal Length of a Spherical Mirror",
+      "latex": "f = \\frac{R}{2}",
+      "mathml": "<mrow><mi>f</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>R</mi></mrow><mrow><mn>2</mn></mrow></mfrac></mrow>",
+      "desc": "For a spherical mirror of small aperture, the focal length f equals half the radius of curvature R; negative for concave and positive for convex under the New Cartesian Sign Convention."
+    },
+    {
+      "topic": "Mirror Formula",
+      "latex": "\\frac{1}{v} + \\frac{1}{u} = \\frac{1}{f}",
+      "mathml": "<mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mi>v</mi></mrow></mfrac><mo>&#x0002B;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>u</mi></mrow></mfrac><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>f</mi></mrow></mfrac></mrow>",
+      "desc": "Relates image distance v, object distance u, and focal length f of a spherical mirror measured from the pole using consistent units and the New Cartesian Sign Convention."
+    },
+    {
+      "topic": "Magnification by a Spherical Mirror",
+      "latex": "m = \\frac{h'}{h} = -\\frac{v}{u}",
+      "mathml": "<mrow><mi>m</mi><mo>&#x0003D;</mo><mfrac><mrow><msup><mi>h</mi><mi>&#x02032;</mi></msup></mrow><mrow><mi>h</mi></mrow></mfrac><mo>&#x0003D;</mo><mo>&#x02212;</mo><mfrac><mrow><mi>v</mi></mrow><mrow><mi>u</mi></mrow></mfrac></mrow>",
+      "desc": "Ratio of image height h' to object height h for a spherical mirror; negative m denotes a real inverted image and positive m denotes a virtual erect image."
+    },
+    {
+      "topic": "Snell's Law of Refraction",
+      "latex": "\\frac{\\sin i}{\\sin r} = n_{21}",
+      "mathml": "<mrow><mfrac><mrow><mi>sin</mi><mi>i</mi></mrow><mrow><mi>sin</mi><mi>r</mi></mrow></mfrac><mo>&#x0003D;</mo><msub><mi>n</mi><mrow><mn>21</mn></mrow></msub></mrow>",
+      "desc": "For light of a given colour passing from medium 1 to medium 2, the ratio of the sine of angle of incidence i to the sine of angle of refraction r equals the relative refractive index n₂₁."
+    },
+    {
+      "topic": "Relative Refractive Index",
+      "latex": "n_{21} = \\frac{v_1}{v_2}",
+      "mathml": "<mrow><msub><mi>n</mi><mrow><mn>21</mn></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>v</mi><mn>1</mn></msub></mrow><mrow><msub><mi>v</mi><mn>2</mn></msub></mrow></mfrac></mrow>",
+      "desc": "Refractive index of medium 2 with respect to medium 1 equals the ratio of the speed of light v₁ in medium 1 to the speed of light v₂ in medium 2."
+    },
+    {
+      "topic": "Absolute Refractive Index",
+      "latex": "n_m = \\frac{c}{v}",
+      "mathml": "<mrow><msub><mi>n</mi><mi>m</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mi>c</mi></mrow><mrow><mi>v</mi></mrow></mfrac></mrow>",
+      "desc": "Dimensionless ratio of the speed of light in vacuum (c ≈ 3 × 10⁸ m/s) to the speed of light v in a transparent medium; always greater than or equal to 1."
+    },
+    {
+      "topic": "Principle of Reversibility",
+      "latex": "n_{12} = \\frac{1}{n_{21}}",
+      "mathml": "<mrow><msub><mi>n</mi><mrow><mn>12</mn></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msub><mi>n</mi><mrow><mn>21</mn></mrow></msub></mrow></mfrac></mrow>",
+      "desc": "The refractive index of medium 1 with respect to medium 2 is the reciprocal of the refractive index of medium 2 with respect to medium 1."
+    },
+    {
+      "topic": "Lens Formula",
+      "latex": "\\frac{1}{v} - \\frac{1}{u} = \\frac{1}{f}",
+      "mathml": "<mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mi>v</mi></mrow></mfrac><mo>&#x02212;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>u</mi></mrow></mfrac><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>f</mi></mrow></mfrac></mrow>",
+      "desc": "Relates image distance v, object distance u, and focal length f of a thin spherical lens measured from the optical centre; f is positive for convex and negative for concave."
+    },
+    {
+      "topic": "Magnification by a Spherical Lens",
+      "latex": "m = \\frac{h'}{h} = \\frac{v}{u}",
+      "mathml": "<mrow><mi>m</mi><mo>&#x0003D;</mo><mfrac><mrow><msup><mi>h</mi><mi>&#x02032;</mi></msup></mrow><mrow><mi>h</mi></mrow></mfrac><mo>&#x0003D;</mo><mfrac><mrow><mi>v</mi></mrow><mrow><mi>u</mi></mrow></mfrac></mrow>",
+      "desc": "Ratio of image height h' to object height h for a thin spherical lens, equal to the ratio of image distance v to object distance u with the New Cartesian Sign Convention."
+    },
+    {
+      "topic": "Power of a Lens",
+      "latex": "P = \\frac{1}{f}",
+      "mathml": "<mrow><mi>P</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>f</mi></mrow></mfrac></mrow>",
+      "desc": "Optical power P in dioptres (D) is the reciprocal of focal length f in metres; positive for converging convex lenses and negative for diverging concave lenses."
+    },
+    {
+      "topic": "Net Power of Lenses in Contact",
+      "latex": "P = P_1 + P_2 + \\dots + P_n",
+      "mathml": "<mrow><mi>P</mi><mo>&#x0003D;</mo><msub><mi>P</mi><mn>1</mn></msub><mo>&#x0002B;</mo><msub><mi>P</mi><mn>2</mn></msub><mo>&#x0002B;</mo><mo>&#x02026;</mo><mo>&#x0002B;</mo><msub><mi>P</mi><mi>n</mi></msub></mrow>",
+      "desc": "The equivalent optical power P in dioptres of thin lenses placed in contact equals the algebraic sum of their individual powers P₁, P₂, ..., Pₙ."
+    }
+  ],
+  "human_eye_and_colourful_world": [
+    {
+      "topic": "Corrective Focal Length for Myopia",
+      "latex": "f = -x",
+      "mathml": "<mrow><mi>f</mi><mo>&#x0003D;</mo><mo>&#x02212;</mo><mi>x</mi></mrow>",
+      "desc": "To view distant objects at infinity, a myopic eye with far-point distance x (> 0) requires a diverging concave lens of negative focal length f = −x in the same distance unit."
+    },
+    {
+      "topic": "Corrective Lens Power for Myopia",
+      "latex": "P = -\\frac{1}{x}",
+      "mathml": "<mrow><mi>P</mi><mo>&#x0003D;</mo><mo>&#x02212;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>x</mi></mrow></mfrac></mrow>",
+      "desc": "Power P in dioptres (D) of the concave lens required to correct myopia, where x is the far-point distance measured in metres."
+    },
+    {
+      "topic": "Corrective Focal Length for Hypermetropia",
+      "latex": "\\frac{1}{f} = \\frac{1}{D_0} - \\frac{1}{d}",
+      "mathml": "<mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mi>f</mi></mrow></mfrac><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msub><mi>D</mi><mn>0</mn></msub></mrow></mfrac><mo>&#x02212;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>d</mi></mrow></mfrac></mrow>",
+      "desc": "Focal length f of the converging convex lens needed by a hypermetropic eye with near-point distance d > D₀, where D₀ = 0.25 m (25 cm) is the normal near point and all lengths share the same unit."
+    },
+    {
+      "topic": "Corrective Lens Power for Hypermetropia",
+      "latex": "P = 4 - \\frac{1}{d}",
+      "mathml": "<mrow><mi>P</mi><mo>&#x0003D;</mo><mn>4</mn><mo>&#x02212;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>d</mi></mrow></mfrac></mrow>",
+      "desc": "Power P in dioptres (D) of the convex lens required to correct hypermetropia, where the defective near-point distance d (> 0.25 m) is measured in metres."
+    },
+    {
+      "topic": "Power of Accommodation",
+      "latex": "P_{\\text{acc}} = P_{\\text{near}} - P_{\\text{far}}",
+      "mathml": "<mrow><msub><mi>P</mi><mrow><mtext>acc</mtext></mrow></msub><mo>&#x0003D;</mo><msub><mi>P</mi><mrow><mtext>near</mtext></mrow></msub><mo>&#x02212;</mo><msub><mi>P</mi><mrow><mtext>far</mtext></mrow></msub></mrow>",
+      "desc": "Maximum change in optical power of the eye lens between focusing on the near point and on infinity, approximately 4 D for a normal young adult eye."
+    },
+    {
+      "topic": "Angle of a Prism",
+      "latex": "A = r_1 + r_2",
+      "mathml": "<mrow><mi>A</mi><mo>&#x0003D;</mo><msub><mi>r</mi><mn>1</mn></msub><mo>&#x0002B;</mo><msub><mi>r</mi><mn>2</mn></msub></mrow>",
+      "desc": "For a light ray passing through a triangular glass prism, the prism apex angle A equals the sum of the angle of refraction r₁ at the first face and the angle of incidence r₂ at the second face."
+    },
+    {
+      "topic": "Angle of Deviation in a Prism",
+      "latex": "D = i + e - A",
+      "mathml": "<mrow><mi>D</mi><mo>&#x0003D;</mo><mi>i</mi><mo>&#x0002B;</mo><mi>e</mi><mo>&#x02212;</mo><mi>A</mi></mrow>",
+      "desc": "The total angle of deviation D between the incident and emergent rays equals the sum of the angle of incidence i and angle of emergence e minus the prism angle A."
+    },
+    {
+      "topic": "Rayleigh Scattering Law",
+      "latex": "I_s \\propto \\frac{1}{\\lambda^4}",
+      "mathml": "<mrow><msub><mi>I</mi><mi>s</mi></msub><mo>&#x0221D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mi>&#x003BB;</mi><mn>4</mn></msup></mrow></mfrac></mrow>",
+      "desc": "For atmospheric particles much smaller than the wavelength λ of visible light, the intensity Iₛ of scattered light is inversely proportional to the fourth power of λ."
+    }
+  ],
+  "electricity": [
+    {
+      "topic": "Quantization of Electric Charge",
+      "latex": "Q = ne",
+      "mathml": "<mrow><mi>Q</mi><mo>&#x0003D;</mo><mi>n</mi><mi>e</mi></mrow>",
+      "desc": "Net electric charge Q in coulombs (C) equals an integer number n of elementary charges, where e ≈ 1.6 × 10⁻¹⁹ C."
+    },
+    {
+      "topic": "Electric Current",
+      "latex": "I = \\frac{Q}{t}",
+      "mathml": "<mrow><mi>I</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>Q</mi></mrow><mrow><mi>t</mi></mrow></mfrac></mrow>",
+      "desc": "Electric current I in amperes (A) is the net charge Q in coulombs (C) flowing through a cross-section of a conductor in time t in seconds (s)."
+    },
+    {
+      "topic": "Electric Potential Difference",
+      "latex": "V = \\frac{W}{Q}",
+      "mathml": "<mrow><mi>V</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>W</mi></mrow><mrow><mi>Q</mi></mrow></mfrac></mrow>",
+      "desc": "Potential difference V in volts (V) between two points is the work done W in joules (J) per unit positive charge Q in coulombs (C) moved between them."
+    },
+    {
+      "topic": "Ohm's Law",
+      "latex": "V = IR",
+      "mathml": "<mrow><mi>V</mi><mo>&#x0003D;</mo><mi>I</mi><mi>R</mi></mrow>",
+      "desc": "At constant temperature and physical conditions, potential difference V (V) across a metallic conductor equals current I (A) multiplied by its resistance R (Ω)."
+    },
+    {
+      "topic": "Resistance and Resistivity",
+      "latex": "R = \\rho \\frac{l}{A}",
+      "mathml": "<mrow><mi>R</mi><mo>&#x0003D;</mo><mi>&#x003C1;</mi><mfrac><mrow><mi>l</mi></mrow><mrow><mi>A</mi></mrow></mfrac></mrow>",
+      "desc": "Resistance R (Ω) of a uniform conductor equals material resistivity ρ (Ω·m) times length l (m) divided by cross-sectional area A (m²)."
+    },
+    {
+      "topic": "Equivalent Resistance in Series",
+      "latex": "R_s = R_1 + R_2 + \\dots + R_n",
+      "mathml": "<mrow><msub><mi>R</mi><mi>s</mi></msub><mo>&#x0003D;</mo><msub><mi>R</mi><mn>1</mn></msub><mo>&#x0002B;</mo><msub><mi>R</mi><mn>2</mn></msub><mo>&#x0002B;</mo><mo>&#x02026;</mo><mo>&#x0002B;</mo><msub><mi>R</mi><mi>n</mi></msub></mrow>",
+      "desc": "For resistors connected end-to-end in series carrying identical current, the equivalent resistance Rₛ (Ω) equals the sum of individual resistances."
+    },
+    {
+      "topic": "Equivalent Resistance in Parallel",
+      "latex": "\\frac{1}{R_p} = \\frac{1}{R_1} + \\frac{1}{R_2} + \\dots + \\frac{1}{R_n}",
+      "mathml": "<mrow><mfrac><mrow><mn>1</mn></mrow><mrow><msub><mi>R</mi><mi>p</mi></msub></mrow></mfrac><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msub><mi>R</mi><mn>1</mn></msub></mrow></mfrac><mo>&#x0002B;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msub><mi>R</mi><mn>2</mn></msub></mrow></mfrac><mo>&#x0002B;</mo><mo>&#x02026;</mo><mo>&#x0002B;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msub><mi>R</mi><mi>n</mi></msub></mrow></mfrac></mrow>",
+      "desc": "For resistors connected in parallel sharing the same potential difference, the reciprocal of equivalent resistance Rₚ (Ω) equals the sum of reciprocals of individual resistances."
+    },
+    {
+      "topic": "Joule's Law of Heating",
+      "latex": "H = I^2 R t",
+      "mathml": "<mrow><mi>H</mi><mo>&#x0003D;</mo><msup><mi>I</mi><mn>2</mn></msup><mi>R</mi><mi>t</mi></mrow>",
+      "desc": "Heat energy H in joules (J) dissipated in a purely resistive conductor of resistance R (Ω) carrying steady current I (A) for time t (s)."
+    },
+    {
+      "topic": "Electric Power",
+      "latex": "P = VI = I^2 R = \\frac{V^2}{R}",
+      "mathml": "<mrow><mi>P</mi><mo>&#x0003D;</mo><mi>V</mi><mi>I</mi><mo>&#x0003D;</mo><msup><mi>I</mi><mn>2</mn></msup><mi>R</mi><mo>&#x0003D;</mo><mfrac><mrow><msup><mi>V</mi><mn>2</mn></msup></mrow><mrow><mi>R</mi></mrow></mfrac></mrow>",
+      "desc": "Rate of electrical energy consumption P in watts (W) across a resistive component with potential difference V (V), current I (A), and resistance R (Ω)."
+    },
+    {
+      "topic": "Electrical Energy Consumed",
+      "latex": "E = P \\times t",
+      "mathml": "<mrow><mi>E</mi><mo>&#x0003D;</mo><mi>P</mi><mo>&#x000D7;</mo><mi>t</mi></mrow>",
+      "desc": "Total electrical energy E consumed by an appliance equals its power rating P times operating duration t (J when P is in W and t in s; kWh when P is in kW and t in h)."
+    },
+    {
+      "topic": "Commercial Unit of Energy",
+      "latex": "1\\text{ kWh} = 3.6 \\times 10^6\\text{ J}",
+      "mathml": "<mrow><mn>1</mn><mtext>&#x000A0;kWh</mtext><mo>&#x0003D;</mo><mn>3.6</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mn>6</mn></msup><mtext>&#x000A0;J</mtext></mrow>",
+      "desc": "One kilowatt-hour (1 commercial unit of electricity) equals the energy transferred by a 1000 W device running for 3600 seconds."
+    }
+  ],
+  "magnetic_effects_of_electric_current": [
+    {
+      "topic": "Magnetic Field of a Straight Conductor",
+      "latex": "B = \\frac{\\mu_0 I}{2\\pi r}",
+      "mathml": "<mrow><mi>B</mi><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>&#x003BC;</mi><mn>0</mn></msub><mi>I</mi></mrow><mrow><mn>2</mn><mi>&#x003C0;</mi><mi>r</mi></mrow></mfrac></mrow>",
+      "desc": "Magnetic field strength B in tesla (T) at perpendicular distance r (m) from a long straight wire carrying current I (A), where μ₀ = 4π × 10⁻⁷ T·m/A."
+    },
+    {
+      "topic": "Magnetic Field at Centre of a Circular Loop",
+      "latex": "B = \\frac{\\mu_0 N I}{2r}",
+      "mathml": "<mrow><mi>B</mi><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>&#x003BC;</mi><mn>0</mn></msub><mi>N</mi><mi>I</mi></mrow><mrow><mn>2</mn><mi>r</mi></mrow></mfrac></mrow>",
+      "desc": "Magnetic field strength B (T) at the centre of a circular coil of N turns and radius r (m) carrying current I (A), showing B increases directly with N and I."
+    },
+    {
+      "topic": "Magnetic Field Inside a Long Solenoid",
+      "latex": "B = \\mu_0 n I",
+      "mathml": "<mrow><mi>B</mi><mo>&#x0003D;</mo><msub><mi>&#x003BC;</mi><mn>0</mn></msub><mi>n</mi><mi>I</mi></mrow>",
+      "desc": "Uniform magnetic field B (T) inside a long solenoid carrying current I (A), where n = N/l is the number of turns per unit length (m⁻¹)."
+    },
+    {
+      "topic": "Force on a Current-Carrying Conductor",
+      "latex": "F = B I l \\sin\\theta",
+      "mathml": "<mrow><mi>F</mi><mo>&#x0003D;</mo><mi>B</mi><mi>I</mi><mi>l</mi><mi>sin</mi><mi>&#x003B8;</mi></mrow>",
+      "desc": "Force F in newtons (N) on a straight conductor of length l (m) carrying current I (A) in a uniform magnetic field B (T) at angle θ; maximum (F = BIl) when θ = 90° and zero when parallel."
+    },
+    {
+      "topic": "Frequency and Time Period of AC",
+      "latex": "f = \\frac{1}{T}",
+      "mathml": "<mrow><mi>f</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>T</mi></mrow></mfrac></mrow>",
+      "desc": "Frequency f in hertz (Hz) of alternating current equals the reciprocal of its time period T (s); Indian mains supply is 50 Hz (T = 0.02 s), reversing direction every 0.01 s."
+    },
+    {
+      "topic": "Domestic Circuit Current and Fuse Rating",
+      "latex": "I = \\frac{P}{V}",
+      "mathml": "<mrow><mi>I</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>P</mi></mrow><mrow><mi>V</mi></mrow></mfrac></mrow>",
+      "desc": "Current I (A) drawn by domestic appliances of total power P (W) connected in parallel across mains voltage V (typically 220 V in India), used to choose a safe fuse rating slightly above I."
+    }
+  ],
+  "units_and_measurements": [
+    {
+      "topic": "Plane Angle",
+      "latex": "\\theta = \\frac{s}{r}",
+      "mathml": "<mrow><mi>&#x003B8;</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>s</mi></mrow><mrow><mi>r</mi></mrow></mfrac></mrow>",
+      "desc": "Defines plane angle in radians as the ratio of arc length s to radius r of a circle."
+    },
+    {
+      "topic": "Solid Angle",
+      "latex": "d\\Omega = \\frac{dA}{r^2}",
+      "mathml": "<mrow><mi>d</mi><mi>&#x003A9;</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>d</mi><mi>A</mi></mrow><mrow><msup><mi>r</mi><mn>2</mn></msup></mrow></mfrac></mrow>",
+      "desc": "Defines solid angle in steradians as the intercepted spherical surface area dA divided by radius squared r^2."
+    },
+    {
+      "topic": "Unit Conversion Relation",
+      "latex": "n_1 u_1 = n_2 u_2",
+      "mathml": "<mrow><msub><mi>n</mi><mn>1</mn></msub><msub><mi>u</mi><mn>1</mn></msub><mo>&#x0003D;</mo><msub><mi>n</mi><mn>2</mn></msub><msub><mi>u</mi><mn>2</mn></msub></mrow>",
+      "desc": "Relates numerical values n_1, n_2 and corresponding unit sizes u_1, u_2 for the same physical quantity."
+    },
+    {
+      "topic": "Dimensional Formula in Mechanics",
+      "latex": "[Q] = [M^a L^b T^c]",
+      "mathml": "<mrow><mo stretchy=\"false\">[</mo><mi>Q</mi><mo stretchy=\"false\">]</mo><mo>&#x0003D;</mo><mo stretchy=\"false\">[</mo><msup><mi>M</mi><mi>a</mi></msup><msup><mi>L</mi><mi>b</mi></msup><msup><mi>T</mi><mi>c</mi></msup><mo stretchy=\"false\">]</mo></mrow>",
+      "desc": "Expresses a mechanical physical quantity Q in terms of base dimensions mass M, length L, and time T with exponents a, b, and c."
+    },
+    {
+      "topic": "Mean Absolute Error",
+      "latex": "\\Delta a_{\\text{mean}} = \\frac{1}{n} \\sum_{i=1}^{n} |a_i - a_{\\text{mean}}|",
+      "mathml": "<mrow><mi>&#x00394;</mi><msub><mi>a</mi><mrow><mtext>mean</mtext></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac><msubsup><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></msubsup><mo stretchy=\"false\">&#x0007C;</mo><msub><mi>a</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mi>a</mi><mrow><mtext>mean</mtext></mrow></msub><mo stretchy=\"false\">&#x0007C;</mo></mrow>",
+      "desc": "Gives the arithmetic mean of the magnitudes of deviations of n individual measurements a_i from the mean value a_mean."
+    },
+    {
+      "topic": "Percentage Error",
+      "latex": "\\delta a = \\frac{\\Delta a_{\\text{mean}}}{a_{\\text{mean}}} \\times 100\\%",
+      "mathml": "<mrow><mi>&#x003B4;</mi><mi>a</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>&#x00394;</mi><msub><mi>a</mi><mrow><mtext>mean</mtext></mrow></msub></mrow><mrow><msub><mi>a</mi><mrow><mtext>mean</mtext></mrow></msub></mrow></mfrac><mo>&#x000D7;</mo><mn>100</mn><mi>&#x00025;</mi></mrow>",
+      "desc": "Expresses the relative error of a measurement as a percentage of its mean measured value a_mean."
+    },
+    {
+      "topic": "Error Propagation in Power Law",
+      "latex": "Z = A^p B^q \\Rightarrow \\frac{\\Delta Z}{Z} = |p|\\frac{\\Delta A}{A} + |q|\\frac{\\Delta B}{B}",
+      "mathml": "<mrow><mi>Z</mi><mo>&#x0003D;</mo><msup><mi>A</mi><mi>p</mi></msup><msup><mi>B</mi><mi>q</mi></msup><mo>&#x021D2;</mo><mfrac><mrow><mi>&#x00394;</mi><mi>Z</mi></mrow><mrow><mi>Z</mi></mrow></mfrac><mo>&#x0003D;</mo><mo stretchy=\"false\">&#x0007C;</mo><mi>p</mi><mo stretchy=\"false\">&#x0007C;</mo><mfrac><mrow><mi>&#x00394;</mi><mi>A</mi></mrow><mrow><mi>A</mi></mrow></mfrac><mo>&#x0002B;</mo><mo stretchy=\"false\">&#x0007C;</mo><mi>q</mi><mo stretchy=\"false\">&#x0007C;</mo><mfrac><mrow><mi>&#x00394;</mi><mi>B</mi></mrow><mrow><mi>B</mi></mrow></mfrac></mrow>",
+      "desc": "Gives the maximum fractional error in derived quantity Z for independent measured quantities A and B raised to powers p and q."
+    }
+  ],
+  "motion_in_a_straight_line": [
+    {
+      "topic": "Average Velocity",
+      "latex": "v_{\\text{avg}} = \\frac{\\Delta x}{\\Delta t} = \\frac{x_2 - x_1}{t_2 - t_1}",
+      "mathml": "<mrow><msub><mi>v</mi><mrow><mtext>avg</mtext></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><mi>&#x00394;</mi><mi>x</mi></mrow><mrow><mi>&#x00394;</mi><mi>t</mi></mrow></mfrac><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>x</mi><mn>2</mn></msub><mo>&#x02212;</mo><msub><mi>x</mi><mn>1</mn></msub></mrow><mrow><msub><mi>t</mi><mn>2</mn></msub><mo>&#x02212;</mo><msub><mi>t</mi><mn>1</mn></msub></mrow></mfrac></mrow>",
+      "desc": "Ratio of total displacement Delta x to the time interval Delta t during one-dimensional motion."
+    },
+    {
+      "topic": "Instantaneous Velocity",
+      "latex": "v = \\frac{dx}{dt}",
+      "mathml": "<mrow><mi>v</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>d</mi><mi>x</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac></mrow>",
+      "desc": "First derivative of position x with respect to time t at a given instant."
+    },
+    {
+      "topic": "Average Acceleration",
+      "latex": "a_{\\text{avg}} = \\frac{\\Delta v}{\\Delta t} = \\frac{v_2 - v_1}{t_2 - t_1}",
+      "mathml": "<mrow><msub><mi>a</mi><mrow><mtext>avg</mtext></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><mi>&#x00394;</mi><mi>v</mi></mrow><mrow><mi>&#x00394;</mi><mi>t</mi></mrow></mfrac><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>v</mi><mn>2</mn></msub><mo>&#x02212;</mo><msub><mi>v</mi><mn>1</mn></msub></mrow><mrow><msub><mi>t</mi><mn>2</mn></msub><mo>&#x02212;</mo><msub><mi>t</mi><mn>1</mn></msub></mrow></mfrac></mrow>",
+      "desc": "Change in velocity Delta v divided by the corresponding time interval Delta t."
+    },
+    {
+      "topic": "Instantaneous Acceleration",
+      "latex": "a = \\frac{dv}{dt} = \\frac{d^2 x}{dt^2}",
+      "mathml": "<mrow><mi>a</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>d</mi><mi>v</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>&#x0003D;</mo><mfrac><mrow><msup><mi>d</mi><mn>2</mn></msup><mi>x</mi></mrow><mrow><mi>d</mi><msup><mi>t</mi><mn>2</mn></msup></mrow></mfrac></mrow>",
+      "desc": "Rate of change of instantaneous velocity v, or second derivative of position x, with respect to time t."
+    },
+    {
+      "topic": "First Kinematic Equation",
+      "latex": "v = v_0 + a t",
+      "mathml": "<mrow><mi>v</mi><mo>&#x0003D;</mo><msub><mi>v</mi><mn>0</mn></msub><mo>&#x0002B;</mo><mi>a</mi><mi>t</mi></mrow>",
+      "desc": "Relates final velocity v, initial velocity v_0, and time t for rectilinear motion with constant acceleration a."
+    },
+    {
+      "topic": "Second Kinematic Equation",
+      "latex": "x = x_0 + v_0 t + \\frac{1}{2} a t^2",
+      "mathml": "<mrow><mi>x</mi><mo>&#x0003D;</mo><msub><mi>x</mi><mn>0</mn></msub><mo>&#x0002B;</mo><msub><mi>v</mi><mn>0</mn></msub><mi>t</mi><mo>&#x0002B;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi>a</mi><msup><mi>t</mi><mn>2</mn></msup></mrow>",
+      "desc": "Gives position x at time t from initial position x_0 and initial velocity v_0 under constant acceleration a."
+    },
+    {
+      "topic": "Third Kinematic Equation",
+      "latex": "v^2 = v_0^2 + 2 a (x - x_0)",
+      "mathml": "<mrow><msup><mi>v</mi><mn>2</mn></msup><mo>&#x0003D;</mo><msubsup><mi>v</mi><mn>0</mn><mn>2</mn></msubsup><mo>&#x0002B;</mo><mn>2</mn><mi>a</mi><mo stretchy=\"false\">&#x00028;</mo><mi>x</mi><mo>&#x02212;</mo><msub><mi>x</mi><mn>0</mn></msub><mo stretchy=\"false\">&#x00029;</mo></mrow>",
+      "desc": "Relates velocities v_0 and v directly to displacement (x - x_0) for constant acceleration a."
+    },
+    {
+      "topic": "Displacement in the nth Second",
+      "latex": "s_n = v_0 + \\frac{a}{2}(2n - 1)",
+      "mathml": "<mrow><msub><mi>s</mi><mi>n</mi></msub><mo>&#x0003D;</mo><msub><mi>v</mi><mn>0</mn></msub><mo>&#x0002B;</mo><mfrac><mrow><mi>a</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mo stretchy=\"false\">&#x00028;</mo><mn>2</mn><mi>n</mi><mo>&#x02212;</mo><mn>1</mn><mo stretchy=\"false\">&#x00029;</mo></mrow>",
+      "desc": "Displacement covered between t = n - 1 and t = n for motion starting with velocity v_0 under constant acceleration a."
+    },
+    {
+      "topic": "Stopping Distance",
+      "latex": "d_s = \\frac{v_0^2}{2 a}",
+      "mathml": "<mrow><msub><mi>d</mi><mi>s</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><msubsup><mi>v</mi><mn>0</mn><mn>2</mn></msubsup></mrow><mrow><mn>2</mn><mi>a</mi></mrow></mfrac></mrow>",
+      "desc": "Distance required to bring a body with initial speed v_0 to rest under constant deceleration magnitude a > 0."
+    }
+  ],
+  "motion_in_a_plane": [
+    {
+      "topic": "Magnitude of Vector Sum",
+      "latex": "R = \\sqrt{A^2 + B^2 + 2 A B \\cos\\theta}",
+      "mathml": "<mrow><mi>R</mi><mo>&#x0003D;</mo><msqrt><mrow><msup><mi>A</mi><mn>2</mn></msup><mo>&#x0002B;</mo><msup><mi>B</mi><mn>2</mn></msup><mo>&#x0002B;</mo><mn>2</mn><mi>A</mi><mi>B</mi><mi>cos</mi><mi>&#x003B8;</mi></mrow></msqrt></mrow>",
+      "desc": "Law of cosines giving the resultant magnitude R of two vectors of magnitudes A and B separated by angle theta."
+    },
+    {
+      "topic": "Direction of Resultant Vector",
+      "latex": "\\tan\\alpha = \\frac{B \\sin\\theta}{A + B \\cos\\theta}",
+      "mathml": "<mrow><mi>tan</mi><mi>&#x003B1;</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>B</mi><mi>sin</mi><mi>&#x003B8;</mi></mrow><mrow><mi>A</mi><mo>&#x0002B;</mo><mi>B</mi><mi>cos</mi><mi>&#x003B8;</mi></mrow></mfrac></mrow>",
+      "desc": "Gives the angle alpha made by the resultant vector with vector A when theta is the angle between A and B."
+    },
+    {
+      "topic": "Scalar (Dot) Product",
+      "latex": "\\vec{A} \\cdot \\vec{B} = A B \\cos\\theta = A_x B_x + A_y B_y + A_z B_z",
+      "mathml": "<mrow><mover><mrow><mi>A</mi></mrow><mo stretchy=\"true\">&#x02192;</mo></mover><mo>&#x000B7;</mo><mover><mrow><mi>B</mi></mrow><mo stretchy=\"true\">&#x02192;</mo></mover><mo>&#x0003D;</mo><mi>A</mi><mi>B</mi><mi>cos</mi><mi>&#x003B8;</mi><mo>&#x0003D;</mo><msub><mi>A</mi><mi>x</mi></msub><msub><mi>B</mi><mi>x</mi></msub><mo>&#x0002B;</mo><msub><mi>A</mi><mi>y</mi></msub><msub><mi>B</mi><mi>y</mi></msub><mo>&#x0002B;</mo><msub><mi>A</mi><mi>z</mi></msub><msub><mi>B</mi><mi>z</mi></msub></mrow>",
+      "desc": "Scalar product of vectors A and B separated by angle theta, expressed in geometric and Cartesian component forms."
+    },
+    {
+      "topic": "Magnitude of Cross Product",
+      "latex": "|\\vec{A} \\times \\vec{B}| = A B \\sin\\theta",
+      "mathml": "<mrow><mo stretchy=\"false\">&#x0007C;</mo><mover><mrow><mi>A</mi></mrow><mo stretchy=\"true\">&#x02192;</mo></mover><mo>&#x000D7;</mo><mover><mrow><mi>B</mi></mrow><mo stretchy=\"true\">&#x02192;</mo></mover><mo stretchy=\"false\">&#x0007C;</mo><mo>&#x0003D;</mo><mi>A</mi><mi>B</mi><mi>sin</mi><mi>&#x003B8;</mi></mrow>",
+      "desc": "Magnitude of the vector product of A and B separated by angle theta, equal to the area of the parallelogram they span."
+    },
+    {
+      "topic": "Equation of Projectile Trajectory",
+      "latex": "y = x \\tan\\theta_0 - \\frac{g x^2}{2 v_0^2 \\cos^2\\theta_0}",
+      "mathml": "<mrow><mi>y</mi><mo>&#x0003D;</mo><mi>x</mi><mi>tan</mi><msub><mi>&#x003B8;</mi><mn>0</mn></msub><mo>&#x02212;</mo><mfrac><mrow><mi>g</mi><msup><mi>x</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn><msubsup><mi>v</mi><mn>0</mn><mn>2</mn></msubsup><msup><mi>cos</mi><mn>2</mn></msup><msub><mi>&#x003B8;</mi><mn>0</mn></msub></mrow></mfrac></mrow>",
+      "desc": "Parabolic path of a projectile launched from the origin at speed v_0 and angle theta_0 above horizontal, neglecting air resistance."
+    },
+    {
+      "topic": "Time of Flight of a Projectile",
+      "latex": "T_f = \\frac{2 v_0 \\sin\\theta_0}{g}",
+      "mathml": "<mrow><msub><mi>T</mi><mi>f</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>2</mn><msub><mi>v</mi><mn>0</mn></msub><mi>sin</mi><msub><mi>&#x003B8;</mi><mn>0</mn></msub></mrow><mrow><mi>g</mi></mrow></mfrac></mrow>",
+      "desc": "Total time taken by a projectile launched at speed v_0 and angle theta_0 to return to launch height under uniform gravity g."
+    },
+    {
+      "topic": "Maximum Height of a Projectile",
+      "latex": "H_m = \\frac{v_0^2 \\sin^2\\theta_0}{2 g}",
+      "mathml": "<mrow><msub><mi>H</mi><mi>m</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><msubsup><mi>v</mi><mn>0</mn><mn>2</mn></msubsup><msup><mi>sin</mi><mn>2</mn></msup><msub><mi>&#x003B8;</mi><mn>0</mn></msub></mrow><mrow><mn>2</mn><mi>g</mi></mrow></mfrac></mrow>",
+      "desc": "Peak vertical height reached above the launch level for initial speed v_0 and launch angle theta_0 under gravity g."
+    },
+    {
+      "topic": "Horizontal Range of a Projectile",
+      "latex": "R = \\frac{v_0^2 \\sin(2\\theta_0)}{g}",
+      "mathml": "<mrow><mi>R</mi><mo>&#x0003D;</mo><mfrac><mrow><msubsup><mi>v</mi><mn>0</mn><mn>2</mn></msubsup><mi>sin</mi><mo stretchy=\"false\">&#x00028;</mo><mn>2</mn><msub><mi>&#x003B8;</mi><mn>0</mn></msub><mo stretchy=\"false\">&#x00029;</mo></mrow><mrow><mi>g</mi></mrow></mfrac></mrow>",
+      "desc": "Horizontal distance travelled on level ground by a projectile launched at speed v_0 and angle theta_0, maximized at theta_0 = 45 degrees."
+    },
+    {
+      "topic": "Linear and Angular Speed Relation",
+      "latex": "v = \\omega R",
+      "mathml": "<mrow><mi>v</mi><mo>&#x0003D;</mo><mi>&#x003C9;</mi><mi>R</mi></mrow>",
+      "desc": "Relates tangential speed v to angular speed omega (in rad/s) for circular motion of radius R."
+    },
+    {
+      "topic": "Centripetal Acceleration",
+      "latex": "a_c = \\frac{v^2}{R} = \\omega^2 R",
+      "mathml": "<mrow><msub><mi>a</mi><mi>c</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><msup><mi>v</mi><mn>2</mn></msup></mrow><mrow><mi>R</mi></mrow></mfrac><mo>&#x0003D;</mo><msup><mi>&#x003C9;</mi><mn>2</mn></msup><mi>R</mi></mrow>",
+      "desc": "Magnitude of radially inward acceleration for a particle in uniform circular motion of radius R and speed v."
+    }
+  ],
+  "work_energy_and_power": [
+    {
+      "topic": "Work Done by Constant Force",
+      "latex": "W = \\vec{F} \\cdot \\vec{d} = F d \\cos\\theta",
+      "mathml": "<mrow><mi>W</mi><mo>&#x0003D;</mo><mover><mrow><mi>F</mi></mrow><mo stretchy=\"true\">&#x02192;</mo></mover><mo>&#x000B7;</mo><mover><mrow><mi>d</mi></mrow><mo stretchy=\"true\">&#x02192;</mo></mover><mo>&#x0003D;</mo><mi>F</mi><mi>d</mi><mi>cos</mi><mi>&#x003B8;</mi></mrow>",
+      "desc": "Work performed by constant force F through displacement d at angle theta between the two vectors."
+    },
+    {
+      "topic": "Work Done by Variable Force",
+      "latex": "W = \\int_{x_i}^{x_f} F(x) dx",
+      "mathml": "<mrow><mi>W</mi><mo>&#x0003D;</mo><msubsup><mo>&#x0222B;</mo><mrow><msub><mi>x</mi><mi>i</mi></msub></mrow><mrow><msub><mi>x</mi><mi>f</mi></msub></mrow></msubsup><mi>F</mi><mo stretchy=\"false\">&#x00028;</mo><mi>x</mi><mo stretchy=\"false\">&#x00029;</mo><mi>d</mi><mi>x</mi></mrow>",
+      "desc": "Work done by a position-dependent one-dimensional force F(x) as a particle moves from x_i to x_f."
+    },
+    {
+      "topic": "Kinetic Energy",
+      "latex": "K = \\frac{1}{2} m v^2 = \\frac{p^2}{2 m}",
+      "mathml": "<mrow><mi>K</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi>m</mi><msup><mi>v</mi><mn>2</mn></msup><mo>&#x0003D;</mo><mfrac><mrow><msup><mi>p</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn><mi>m</mi></mrow></mfrac></mrow>",
+      "desc": "Energy of motion for a body of mass m, speed v, and linear momentum magnitude p = mv."
+    },
+    {
+      "topic": "Work-Energy Theorem",
+      "latex": "W_{\\text{net}} = \\Delta K = \\frac{1}{2} m v^2 - \\frac{1}{2} m u^2",
+      "mathml": "<mrow><msub><mi>W</mi><mrow><mtext>net</mtext></mrow></msub><mo>&#x0003D;</mo><mi>&#x00394;</mi><mi>K</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi>m</mi><msup><mi>v</mi><mn>2</mn></msup><mo>&#x02212;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi>m</mi><msup><mi>u</mi><mn>2</mn></msup></mrow>",
+      "desc": "Net work done by all forces on a particle equals the change in its kinetic energy from initial speed u to final speed v."
+    },
+    {
+      "topic": "Gravitational Potential Energy",
+      "latex": "U = m g h",
+      "mathml": "<mrow><mi>U</mi><mo>&#x0003D;</mo><mi>m</mi><mi>g</mi><mi>h</mi></mrow>",
+      "desc": "Potential energy of mass m at height h above a chosen reference level under uniform gravitational acceleration g."
+    },
+    {
+      "topic": "Spring Elastic Potential Energy",
+      "latex": "U_s = \\frac{1}{2} k x^2",
+      "mathml": "<mrow><msub><mi>U</mi><mi>s</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi>k</mi><msup><mi>x</mi><mn>2</mn></msup></mrow>",
+      "desc": "Elastic energy stored in an ideal spring of force constant k stretched or compressed by displacement x from equilibrium."
+    },
+    {
+      "topic": "Conservative Force and Potential Energy",
+      "latex": "F(x) = -\\frac{dU}{dx}",
+      "mathml": "<mrow><mi>F</mi><mo stretchy=\"false\">&#x00028;</mo><mi>x</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mo>&#x02212;</mo><mfrac><mrow><mi>d</mi><mi>U</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac></mrow>",
+      "desc": "One-dimensional conservative force F(x) equals the negative spatial derivative of potential energy U(x)."
+    },
+    {
+      "topic": "Instantaneous Power",
+      "latex": "P = \\frac{dW}{dt} = \\vec{F} \\cdot \\vec{v}",
+      "mathml": "<mrow><mi>P</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>d</mi><mi>W</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>&#x0003D;</mo><mover><mrow><mi>F</mi></mrow><mo stretchy=\"true\">&#x02192;</mo></mover><mo>&#x000B7;</mo><mover><mrow><mi>v</mi></mrow><mo stretchy=\"true\">&#x02192;</mo></mover></mrow>",
+      "desc": "Instantaneous rate of doing work by force F acting on a body moving with velocity v."
+    },
+    {
+      "topic": "Coefficient of Restitution",
+      "latex": "e = \\frac{v_2 - v_1}{u_1 - u_2}",
+      "mathml": "<mrow><mi>e</mi><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>v</mi><mn>2</mn></msub><mo>&#x02212;</mo><msub><mi>v</mi><mn>1</mn></msub></mrow><mrow><msub><mi>u</mi><mn>1</mn></msub><mo>&#x02212;</mo><msub><mi>u</mi><mn>2</mn></msub></mrow></mfrac></mrow>",
+      "desc": "Ratio of relative velocity of separation to relative velocity of approach in a one-dimensional collision (e = 1 elastic, e = 0 perfectly inelastic)."
+    },
+    {
+      "topic": "One-Dimensional Elastic Collision Velocity",
+      "latex": "v_1 = \\frac{m_1 - m_2}{m_1 + m_2} u_1 + \\frac{2 m_2}{m_1 + m_2} u_2",
+      "mathml": "<mrow><msub><mi>v</mi><mn>1</mn></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>m</mi><mn>1</mn></msub><mo>&#x02212;</mo><msub><mi>m</mi><mn>2</mn></msub></mrow><mrow><msub><mi>m</mi><mn>1</mn></msub><mo>&#x0002B;</mo><msub><mi>m</mi><mn>2</mn></msub></mrow></mfrac><msub><mi>u</mi><mn>1</mn></msub><mo>&#x0002B;</mo><mfrac><mrow><mn>2</mn><msub><mi>m</mi><mn>2</mn></msub></mrow><mrow><msub><mi>m</mi><mn>1</mn></msub><mo>&#x0002B;</mo><msub><mi>m</mi><mn>2</mn></msub></mrow></mfrac><msub><mi>u</mi><mn>2</mn></msub></mrow>",
+      "desc": "Final velocity v_1 of mass m_1 after a head-on elastic collision with mass m_2 given initial velocities u_1 and u_2."
+    }
+  ],
+  "system_of_particles_and_rotational_motion": [
+    {
+      "topic": "Position of Centre of Mass",
+      "latex": "\\vec{R}_{\\text{cm}} = \\frac{\\sum m_i \\vec{r}_i}{M}",
+      "mathml": "<mrow><msub><mover><mrow><mi>R</mi></mrow><mo stretchy=\"true\">&#x02192;</mo></mover><mrow><mtext>cm</mtext></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><mo>&#x02211;</mo><msub><mi>m</mi><mi>i</mi></msub><msub><mover><mrow><mi>r</mi></mrow><mo stretchy=\"true\">&#x02192;</mo></mover><mi>i</mi></msub></mrow><mrow><mi>M</mi></mrow></mfrac></mrow>",
+      "desc": "Mass-weighted average position vector of a particle system with individual masses m_i, positions r_i, and total mass M = sum m_i."
+    },
+    {
+      "topic": "Torque (Moment of Force)",
+      "latex": "\\vec{\\tau} = \\vec{r} \\times \\vec{F}",
+      "mathml": "<mrow><mover><mrow><mi>&#x003C4;</mi></mrow><mo stretchy=\"true\">&#x02192;</mo></mover><mo>&#x0003D;</mo><mover><mrow><mi>r</mi></mrow><mo stretchy=\"true\">&#x02192;</mo></mover><mo>&#x000D7;</mo><mover><mrow><mi>F</mi></mrow><mo stretchy=\"true\">&#x02192;</mo></mover></mrow>",
+      "desc": "Rotational analogue of force produced by force F applied at position vector r relative to the reference point."
+    },
+    {
+      "topic": "Angular Momentum of a Particle",
+      "latex": "\\vec{L} = \\vec{r} \\times \\vec{p}",
+      "mathml": "<mrow><mover><mrow><mi>L</mi></mrow><mo stretchy=\"true\">&#x02192;</mo></mover><mo>&#x0003D;</mo><mover><mrow><mi>r</mi></mrow><mo stretchy=\"true\">&#x02192;</mo></mover><mo>&#x000D7;</mo><mover><mrow><mi>p</mi></mrow><mo stretchy=\"true\">&#x02192;</mo></mover></mrow>",
+      "desc": "Moment of linear momentum p of a particle located at position vector r relative to the origin."
+    },
+    {
+      "topic": "Newton's Second Law for Rotation",
+      "latex": "\\tau_{\\text{ext}} = \\frac{dL}{dt} = I \\alpha",
+      "mathml": "<mrow><msub><mi>&#x003C4;</mi><mrow><mtext>ext</mtext></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><mi>d</mi><mi>L</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>&#x0003D;</mo><mi>I</mi><mi>&#x003B1;</mi></mrow>",
+      "desc": "Net external torque equals the rate of change of angular momentum, equal to moment of inertia I times angular acceleration alpha for fixed-axis rigid body rotation."
+    },
+    {
+      "topic": "Moment of Inertia and Radius of Gyration",
+      "latex": "I = \\sum m_i r_i^2 = M k^2",
+      "mathml": "<mrow><mi>I</mi><mo>&#x0003D;</mo><mo>&#x02211;</mo><msub><mi>m</mi><mi>i</mi></msub><msubsup><mi>r</mi><mi>i</mi><mn>2</mn></msubsup><mo>&#x0003D;</mo><mi>M</mi><msup><mi>k</mi><mn>2</mn></msup></mrow>",
+      "desc": "Rotational inertia about a fixed axis for particles at perpendicular distances r_i, total mass M, and radius of gyration k."
+    },
+    {
+      "topic": "Parallel Axis Theorem",
+      "latex": "I = I_{\\text{cm}} + M d^2",
+      "mathml": "<mrow><mi>I</mi><mo>&#x0003D;</mo><msub><mi>I</mi><mrow><mtext>cm</mtext></mrow></msub><mo>&#x0002B;</mo><mi>M</mi><msup><mi>d</mi><mn>2</mn></msup></mrow>",
+      "desc": "Moment of inertia I of a rigid body of mass M about an axis parallel to and at perpendicular distance d from the centre-of-mass axis."
+    },
+    {
+      "topic": "Perpendicular Axis Theorem",
+      "latex": "I_z = I_x + I_y",
+      "mathml": "<mrow><msub><mi>I</mi><mi>z</mi></msub><mo>&#x0003D;</mo><msub><mi>I</mi><mi>x</mi></msub><mo>&#x0002B;</mo><msub><mi>I</mi><mi>y</mi></msub></mrow>",
+      "desc": "Relates perpendicular-axis moment of inertia I_z to two mutually perpendicular in-plane axes I_x, I_y; valid only for a planar lamina in the xy-plane."
+    },
+    {
+      "topic": "Rotational Kinetic Energy",
+      "latex": "K_{\\text{rot}} = \\frac{1}{2} I \\omega^2",
+      "mathml": "<mrow><msub><mi>K</mi><mrow><mtext>rot</mtext></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi>I</mi><msup><mi>&#x003C9;</mi><mn>2</mn></msup></mrow>",
+      "desc": "Kinetic energy of a rigid body rotating about a fixed axis with moment of inertia I and angular velocity omega."
+    },
+    {
+      "topic": "Conservation of Angular Momentum",
+      "latex": "I_1 \\omega_1 = I_2 \\omega_2",
+      "mathml": "<mrow><msub><mi>I</mi><mn>1</mn></msub><msub><mi>&#x003C9;</mi><mn>1</mn></msub><mo>&#x0003D;</mo><msub><mi>I</mi><mn>2</mn></msub><msub><mi>&#x003C9;</mi><mn>2</mn></msub></mrow>",
+      "desc": "Angular momentum remains constant when net external torque is zero, linking moments of inertia I_1, I_2 and angular speeds omega_1, omega_2."
+    },
+    {
+      "topic": "Total Kinetic Energy of Rolling Body",
+      "latex": "K = \\frac{1}{2} M v_{\\text{cm}}^2 + \\frac{1}{2} I_{\\text{cm}} \\omega^2",
+      "mathml": "<mrow><mi>K</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi>M</mi><msubsup><mi>v</mi><mrow><mtext>cm</mtext></mrow><mn>2</mn></msubsup><mo>&#x0002B;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><msub><mi>I</mi><mrow><mtext>cm</mtext></mrow></msub><msup><mi>&#x003C9;</mi><mn>2</mn></msup></mrow>",
+      "desc": "Sum of translational and rotational kinetic energies of a rolling body (with v_cm = R omega for rolling without slipping)."
+    }
+  ],
+  "gravitation": [
+    {
+      "topic": "Kepler's Third Law",
+      "latex": "T^2 = \\frac{4 \\pi^2}{G M} a^3",
+      "mathml": "<mrow><msup><mi>T</mi><mn>2</mn></msup><mo>&#x0003D;</mo><mfrac><mrow><mn>4</mn><msup><mi>&#x003C0;</mi><mn>2</mn></msup></mrow><mrow><mi>G</mi><mi>M</mi></mrow></mfrac><msup><mi>a</mi><mn>3</mn></msup></mrow>",
+      "desc": "Square of orbital period T is proportional to the cube of semi-major axis a for a body orbiting central mass M."
+    },
+    {
+      "topic": "Newton's Law of Universal Gravitation",
+      "latex": "F = \\frac{G m_1 m_2}{r^2}",
+      "mathml": "<mrow><mi>F</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>G</mi><msub><mi>m</mi><mn>1</mn></msub><msub><mi>m</mi><mn>2</mn></msub></mrow><mrow><msup><mi>r</mi><mn>2</mn></msup></mrow></mfrac></mrow>",
+      "desc": "Magnitude of attractive gravitational force between point masses m_1 and m_2 separated by distance r, with constant G."
+    },
+    {
+      "topic": "Surface Acceleration due to Gravity",
+      "latex": "g = \\frac{G M_E}{R_E^2}",
+      "mathml": "<mrow><mi>g</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>G</mi><msub><mi>M</mi><mi>E</mi></msub></mrow><mrow><msubsup><mi>R</mi><mi>E</mi><mn>2</mn></msubsup></mrow></mfrac></mrow>",
+      "desc": "Gravitational acceleration at the surface of a uniform spherical Earth of mass M_E and radius R_E."
+    },
+    {
+      "topic": "Variation of g with Altitude",
+      "latex": "g(h) = g \\left(1 - \\frac{2 h}{R_E}\\right)",
+      "mathml": "<mrow><mi>g</mi><mo stretchy=\"false\">&#x00028;</mo><mi>h</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mi>g</mi><mrow><mo stretchy=\"true\" fence=\"true\" form=\"prefix\">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mfrac><mrow><mn>2</mn><mi>h</mi></mrow><mrow><msub><mi>R</mi><mi>E</mi></msub></mrow></mfrac><mo stretchy=\"true\" fence=\"true\" form=\"postfix\">&#x00029;</mo></mrow></mrow>",
+      "desc": "Approximate gravitational acceleration at height h above Earth's surface, valid for h much smaller than Earth's radius R_E."
+    },
+    {
+      "topic": "Variation of g with Depth",
+      "latex": "g(d) = g \\left(1 - \\frac{d}{R_E}\\right)",
+      "mathml": "<mrow><mi>g</mi><mo stretchy=\"false\">&#x00028;</mo><mi>d</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mi>g</mi><mrow><mo stretchy=\"true\" fence=\"true\" form=\"prefix\">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mfrac><mrow><mi>d</mi></mrow><mrow><msub><mi>R</mi><mi>E</mi></msub></mrow></mfrac><mo stretchy=\"true\" fence=\"true\" form=\"postfix\">&#x00029;</mo></mrow></mrow>",
+      "desc": "Gravitational acceleration at depth d below the surface of a uniform-density spherical Earth of radius R_E."
+    },
+    {
+      "topic": "Gravitational Potential Energy",
+      "latex": "U(r) = -\\frac{G M m}{r}",
+      "mathml": "<mrow><mi>U</mi><mo stretchy=\"false\">&#x00028;</mo><mi>r</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mo>&#x02212;</mo><mfrac><mrow><mi>G</mi><mi>M</mi><mi>m</mi></mrow><mrow><mi>r</mi></mrow></mfrac></mrow>",
+      "desc": "Gravitational potential energy of mass m at distance r from the centre of mass M, taking U = 0 at infinity."
+    },
+    {
+      "topic": "Gravitational Potential",
+      "latex": "V(r) = -\\frac{G M}{r}",
+      "mathml": "<mrow><mi>V</mi><mo stretchy=\"false\">&#x00028;</mo><mi>r</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mo>&#x02212;</mo><mfrac><mrow><mi>G</mi><mi>M</mi></mrow><mrow><mi>r</mi></mrow></mfrac></mrow>",
+      "desc": "Gravitational potential energy per unit test mass at distance r from a spherical mass M, with zero reference at infinity."
+    },
+    {
+      "topic": "Escape Speed",
+      "latex": "v_e = \\sqrt{\\frac{2 G M_E}{R_E}} = \\sqrt{2 g R_E}",
+      "mathml": "<mrow><msub><mi>v</mi><mi>e</mi></msub><mo>&#x0003D;</mo><msqrt><mrow><mfrac><mrow><mn>2</mn><mi>G</mi><msub><mi>M</mi><mi>E</mi></msub></mrow><mrow><msub><mi>R</mi><mi>E</mi></msub></mrow></mfrac></mrow></msqrt><mo>&#x0003D;</mo><msqrt><mrow><mn>2</mn><mi>g</mi><msub><mi>R</mi><mi>E</mi></msub></mrow></msqrt></mrow>",
+      "desc": "Minimum launch speed needed from Earth's surface to escape its gravitational field to infinity, neglecting air resistance."
+    },
+    {
+      "topic": "Orbital Speed of a Satellite",
+      "latex": "v_o = \\sqrt{\\frac{G M_E}{R_E + h}}",
+      "mathml": "<mrow><msub><mi>v</mi><mi>o</mi></msub><mo>&#x0003D;</mo><msqrt><mrow><mfrac><mrow><mi>G</mi><msub><mi>M</mi><mi>E</mi></msub></mrow><mrow><msub><mi>R</mi><mi>E</mi></msub><mo>&#x0002B;</mo><mi>h</mi></mrow></mfrac></mrow></msqrt></mrow>",
+      "desc": "Constant speed of a satellite in a circular orbit at altitude h above Earth's surface."
+    },
+    {
+      "topic": "Total Energy of a Circular Orbit",
+      "latex": "E = -\\frac{G M_E m}{2 (R_E + h)}",
+      "mathml": "<mrow><mi>E</mi><mo>&#x0003D;</mo><mo>&#x02212;</mo><mfrac><mrow><mi>G</mi><msub><mi>M</mi><mi>E</mi></msub><mi>m</mi></mrow><mrow><mn>2</mn><mo stretchy=\"false\">&#x00028;</mo><msub><mi>R</mi><mi>E</mi></msub><mo>&#x0002B;</mo><mi>h</mi><mo stretchy=\"false\">&#x00029;</mo></mrow></mfrac></mrow>",
+      "desc": "Total mechanical energy (kinetic plus potential) of a satellite of mass m in a circular orbit at height h above Earth."
+    }
+  ],
+  "mechanical_properties_of_solids": [
+    {
+      "topic": "Normal Stress",
+      "latex": "\\sigma = \\frac{F}{A}",
+      "mathml": "<mrow><mi>&#x003C3;</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>F</mi></mrow><mrow><mi>A</mi></mrow></mfrac></mrow>",
+      "desc": "Internal restoring force per unit cross-sectional area A produced by normal deforming force F."
+    },
+    {
+      "topic": "Longitudinal Strain",
+      "latex": "\\epsilon = \\frac{\\Delta L}{L}",
+      "mathml": "<mrow><mi>&#x003F5;</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>&#x00394;</mi><mi>L</mi></mrow><mrow><mi>L</mi></mrow></mfrac></mrow>",
+      "desc": "Dimensionless ratio of change in length Delta L to original length L under axial load."
+    },
+    {
+      "topic": "Young's Modulus",
+      "latex": "Y = \\frac{F L}{A \\Delta L}",
+      "mathml": "<mrow><mi>Y</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>F</mi><mi>L</mi></mrow><mrow><mi>A</mi><mi>&#x00394;</mi><mi>L</mi></mrow></mfrac></mrow>",
+      "desc": "Ratio of longitudinal stress F/A to longitudinal strain Delta L/L within the elastic limit."
+    },
+    {
+      "topic": "Shear Modulus",
+      "latex": "G = \\frac{F}{A \\theta}",
+      "mathml": "<mrow><mi>G</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>F</mi></mrow><mrow><mi>A</mi><mi>&#x003B8;</mi></mrow></mfrac></mrow>",
+      "desc": "Modulus of rigidity defined as tangential stress F/A divided by small shearing strain theta in radians."
+    },
+    {
+      "topic": "Bulk Modulus",
+      "latex": "B = -\\frac{p}{\\Delta V / V}",
+      "mathml": "<mrow><mi>B</mi><mo>&#x0003D;</mo><mo>&#x02212;</mo><mfrac><mrow><mi>p</mi></mrow><mrow><mi>&#x00394;</mi><mi>V</mi><mo>&#x0002F;</mo><mi>V</mi></mrow></mfrac></mrow>",
+      "desc": "Ratio of hydraulic pressure change p to negative fractional volume change Delta V/V (inverse of compressibility)."
+    },
+    {
+      "topic": "Poisson's Ratio",
+      "latex": "\\nu = -\\frac{\\Delta d / d}{\\Delta L / L}",
+      "mathml": "<mrow><mi>&#x003BD;</mi><mo>&#x0003D;</mo><mo>&#x02212;</mo><mfrac><mrow><mi>&#x00394;</mi><mi>d</mi><mo>&#x0002F;</mo><mi>d</mi></mrow><mrow><mi>&#x00394;</mi><mi>L</mi><mo>&#x0002F;</mo><mi>L</mi></mrow></mfrac></mrow>",
+      "desc": "Negative ratio of lateral strain (fractional change in diameter d) to longitudinal strain (fractional change in length L)."
+    },
+    {
+      "topic": "Elastic Energy Density",
+      "latex": "u = \\frac{1}{2} \\sigma \\epsilon = \\frac{1}{2} Y \\epsilon^2",
+      "mathml": "<mrow><mi>u</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi>&#x003C3;</mi><mi>&#x003F5;</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi>Y</mi><msup><mi>&#x003F5;</mi><mn>2</mn></msup></mrow>",
+      "desc": "Elastic potential energy stored per unit volume in a stretched wire obeying Hooke's law."
+    }
+  ],
+  "mechanical_properties_of_fluids": [
+    {
+      "topic": "Hydrostatic Pressure at Depth",
+      "latex": "P = P_a + \\rho g h",
+      "mathml": "<mrow><mi>P</mi><mo>&#x0003D;</mo><msub><mi>P</mi><mi>a</mi></msub><mo>&#x0002B;</mo><mi>&#x003C1;</mi><mi>g</mi><mi>h</mi></mrow>",
+      "desc": "Absolute pressure at depth h below the free surface of an incompressible liquid of density rho under atmospheric pressure P_a."
+    },
+    {
+      "topic": "Pascal's Law (Hydraulic Lift)",
+      "latex": "\\frac{F_1}{A_1} = \\frac{F_2}{A_2}",
+      "mathml": "<mrow><mfrac><mrow><msub><mi>F</mi><mn>1</mn></msub></mrow><mrow><msub><mi>A</mi><mn>1</mn></msub></mrow></mfrac><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>F</mi><mn>2</mn></msub></mrow><mrow><msub><mi>A</mi><mn>2</mn></msub></mrow></mfrac></mrow>",
+      "desc": "Transmitted pressure equality relating forces F_1, F_2 on pistons of cross-sectional areas A_1, A_2 in an enclosed liquid."
+    },
+    {
+      "topic": "Equation of Continuity",
+      "latex": "A_1 v_1 = A_2 v_2",
+      "mathml": "<mrow><msub><mi>A</mi><mn>1</mn></msub><msub><mi>v</mi><mn>1</mn></msub><mo>&#x0003D;</mo><msub><mi>A</mi><mn>2</mn></msub><msub><mi>v</mi><mn>2</mn></msub></mrow>",
+      "desc": "Constant volume flow rate linking cross-sectional areas A_1, A_2 and speeds v_1, v_2 for steady incompressible fluid flow."
+    },
+    {
+      "topic": "Bernoulli's Equation",
+      "latex": "P + \\frac{1}{2} \\rho v^2 + \\rho g h = \\text{const}",
+      "mathml": "<mrow><mi>P</mi><mo>&#x0002B;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi>&#x003C1;</mi><msup><mi>v</mi><mn>2</mn></msup><mo>&#x0002B;</mo><mi>&#x003C1;</mi><mi>g</mi><mi>h</mi><mo>&#x0003D;</mo><mtext>const</mtext></mrow>",
+      "desc": "Conservation of energy per unit volume along a streamline for steady, incompressible, non-viscous fluid flow."
+    },
+    {
+      "topic": "Torricelli's Law (Efflux Speed)",
+      "latex": "v = \\sqrt{2 g h}",
+      "mathml": "<mrow><mi>v</mi><mo>&#x0003D;</mo><msqrt><mrow><mn>2</mn><mi>g</mi><mi>h</mi></mrow></msqrt></mrow>",
+      "desc": "Speed of liquid emerging from a small orifice at depth h below the free surface of a wide open tank."
+    },
+    {
+      "topic": "Coefficient of Viscosity",
+      "latex": "\\eta = \\frac{F l}{A v}",
+      "mathml": "<mrow><mi>&#x003B7;</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>F</mi><mi>l</mi></mrow><mrow><mi>A</mi><mi>v</mi></mrow></mfrac></mrow>",
+      "desc": "Dynamic viscosity relating shear stress F/A to velocity gradient v/l across parallel layers of laminar fluid flow."
+    },
+    {
+      "topic": "Stokes' Law",
+      "latex": "F = 6 \\pi \\eta a v",
+      "mathml": "<mrow><mi>F</mi><mo>&#x0003D;</mo><mn>6</mn><mi>&#x003C0;</mi><mi>&#x003B7;</mi><mi>a</mi><mi>v</mi></mrow>",
+      "desc": "Viscous drag force on a smooth sphere of radius a moving slowly at speed v through a fluid of viscosity eta."
+    },
+    {
+      "topic": "Terminal Velocity",
+      "latex": "v_t = \\frac{2 a^2 (\\rho - \\sigma) g}{9 \\eta}",
+      "mathml": "<mrow><msub><mi>v</mi><mi>t</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>2</mn><msup><mi>a</mi><mn>2</mn></msup><mo stretchy=\"false\">&#x00028;</mo><mi>&#x003C1;</mi><mo>&#x02212;</mo><mi>&#x003C3;</mi><mo stretchy=\"false\">&#x00029;</mo><mi>g</mi></mrow><mrow><mn>9</mn><mi>&#x003B7;</mi></mrow></mfrac></mrow>",
+      "desc": "Constant falling speed of a sphere of radius a and density rho inside a viscous fluid of density sigma and viscosity eta."
+    },
+    {
+      "topic": "Excess Pressure Inside a Liquid Drop",
+      "latex": "P_i - P_o = \\frac{2 S}{r}",
+      "mathml": "<mrow><msub><mi>P</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mi>P</mi><mi>o</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>2</mn><mi>S</mi></mrow><mrow><mi>r</mi></mrow></mfrac></mrow>",
+      "desc": "Pressure difference between inside and outside of a spherical liquid drop of radius r and surface tension S (soap bubble has 4S/r)."
+    },
+    {
+      "topic": "Capillary Rise",
+      "latex": "h = \\frac{2 S \\cos\\theta}{\\rho g a}",
+      "mathml": "<mrow><mi>h</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>2</mn><mi>S</mi><mi>cos</mi><mi>&#x003B8;</mi></mrow><mrow><mi>&#x003C1;</mi><mi>g</mi><mi>a</mi></mrow></mfrac></mrow>",
+      "desc": "Height h risen by a liquid of density rho, surface tension S, and contact angle theta inside a thin capillary tube of radius a."
+    }
+  ],
+  "thermal_properties_of_matter": [
+    {
+      "topic": "Celsius-Fahrenheit Conversion",
+      "latex": "t_F = \\frac{9}{5} t_C + 32",
+      "mathml": "<mrow><msub><mi>t</mi><mi>F</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>9</mn></mrow><mrow><mn>5</mn></mrow></mfrac><msub><mi>t</mi><mi>C</mi></msub><mo>&#x0002B;</mo><mn>32</mn></mrow>",
+      "desc": "Converts temperature reading t_C in degrees Celsius to t_F in degrees Fahrenheit."
+    },
+    {
+      "topic": "Linear Thermal Expansion",
+      "latex": "\\frac{\\Delta l}{l} = \\alpha_l \\Delta T",
+      "mathml": "<mrow><mfrac><mrow><mi>&#x00394;</mi><mi>l</mi></mrow><mrow><mi>l</mi></mrow></mfrac><mo>&#x0003D;</mo><msub><mi>&#x003B1;</mi><mi>l</mi></msub><mi>&#x00394;</mi><mi>T</mi></mrow>",
+      "desc": "Fractional change in length l of a solid due to temperature change Delta T with linear expansion coefficient alpha_l."
+    },
+    {
+      "topic": "Volume Thermal Expansion",
+      "latex": "\\frac{\\Delta V}{V} = \\alpha_V \\Delta T",
+      "mathml": "<mrow><mfrac><mrow><mi>&#x00394;</mi><mi>V</mi></mrow><mrow><mi>V</mi></mrow></mfrac><mo>&#x0003D;</mo><msub><mi>&#x003B1;</mi><mi>V</mi></msub><mi>&#x00394;</mi><mi>T</mi></mrow>",
+      "desc": "Fractional volume change caused by temperature change Delta T with coefficient alpha_V (equals 3 alpha_l for isotropic solids)."
+    },
+    {
+      "topic": "Specific Heat Capacity",
+      "latex": "Q = m s \\Delta T",
+      "mathml": "<mrow><mi>Q</mi><mo>&#x0003D;</mo><mi>m</mi><mi>s</mi><mi>&#x00394;</mi><mi>T</mi></mrow>",
+      "desc": "Heat energy Q absorbed or released by mass m with specific heat capacity s undergoing temperature change Delta T without phase change."
+    },
+    {
+      "topic": "Latent Heat",
+      "latex": "Q = m L",
+      "mathml": "<mrow><mi>Q</mi><mo>&#x0003D;</mo><mi>m</mi><mi>L</mi></mrow>",
+      "desc": "Heat energy Q required to change the phase of mass m at constant temperature with latent heat L."
+    },
+    {
+      "topic": "Steady-State Thermal Conduction",
+      "latex": "H = \\frac{K A (T_1 - T_2)}{L}",
+      "mathml": "<mrow><mi>H</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>K</mi><mi>A</mi><mo stretchy=\"false\">&#x00028;</mo><msub><mi>T</mi><mn>1</mn></msub><mo>&#x02212;</mo><msub><mi>T</mi><mn>2</mn></msub><mo stretchy=\"false\">&#x00029;</mo></mrow><mrow><mi>L</mi></mrow></mfrac></mrow>",
+      "desc": "Rate of heat flow H across a slab of thermal conductivity K, area A, thickness L, and end temperatures T_1 > T_2."
+    },
+    {
+      "topic": "Stefan-Boltzmann Law",
+      "latex": "H = e \\sigma A T^4",
+      "mathml": "<mrow><mi>H</mi><mo>&#x0003D;</mo><mi>e</mi><mi>&#x003C3;</mi><mi>A</mi><msup><mi>T</mi><mn>4</mn></msup></mrow>",
+      "desc": "Total radiant power emitted by a surface of emissivity e, area A, and absolute temperature T in kelvin with constant sigma."
+    },
+    {
+      "topic": "Wien's Displacement Law",
+      "latex": "\\lambda_m T = b",
+      "mathml": "<mrow><msub><mi>&#x003BB;</mi><mi>m</mi></msub><mi>T</mi><mo>&#x0003D;</mo><mi>b</mi></mrow>",
+      "desc": "Peak emission wavelength lambda_m times absolute temperature T of a blackbody equals Wien's constant b (about 2.9 x 10^-3 m K)."
+    },
+    {
+      "topic": "Newton's Law of Cooling",
+      "latex": "-\\frac{dQ}{dt} = k (T_2 - T_1)",
+      "mathml": "<mrow><mo>&#x02212;</mo><mfrac><mrow><mi>d</mi><mi>Q</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>&#x0003D;</mo><mi>k</mi><mo stretchy=\"false\">&#x00028;</mo><msub><mi>T</mi><mn>2</mn></msub><mo>&#x02212;</mo><msub><mi>T</mi><mn>1</mn></msub><mo stretchy=\"false\">&#x00029;</mo></mrow>",
+      "desc": "Rate of heat loss is proportional to the small excess temperature (T_2 - T_1) of a body over its surroundings."
+    }
+  ],
+  "thermodynamics": [
+    {
+      "topic": "First Law of Thermodynamics",
+      "latex": "\\Delta Q = \\Delta U + \\Delta W",
+      "mathml": "<mrow><mi>&#x00394;</mi><mi>Q</mi><mo>&#x0003D;</mo><mi>&#x00394;</mi><mi>U</mi><mo>&#x0002B;</mo><mi>&#x00394;</mi><mi>W</mi></mrow>",
+      "desc": "Heat supplied Delta Q equals increase in internal energy Delta U plus work done Delta W by the thermodynamic system."
+    },
+    {
+      "topic": "Mayer's Relation",
+      "latex": "C_p - C_v = R",
+      "mathml": "<mrow><msub><mi>C</mi><mi>p</mi></msub><mo>&#x02212;</mo><msub><mi>C</mi><mi>v</mi></msub><mo>&#x0003D;</mo><mi>R</mi></mrow>",
+      "desc": "Difference between molar specific heat capacities at constant pressure C_p and constant volume C_v for an ideal gas equals gas constant R."
+    },
+    {
+      "topic": "Isothermal Work Done",
+      "latex": "W = n R T \\ln\\left(\\frac{V_2}{V_1}\\right)",
+      "mathml": "<mrow><mi>W</mi><mo>&#x0003D;</mo><mi>n</mi><mi>R</mi><mi>T</mi><mi>ln</mi><mrow><mo stretchy=\"true\" fence=\"true\" form=\"prefix\">&#x00028;</mo><mfrac><mrow><msub><mi>V</mi><mn>2</mn></msub></mrow><mrow><msub><mi>V</mi><mn>1</mn></msub></mrow></mfrac><mo stretchy=\"true\" fence=\"true\" form=\"postfix\">&#x00029;</mo></mrow></mrow>",
+      "desc": "Work done by n moles of an ideal gas expanding quasi-statically from volume V_1 to V_2 at constant kelvin temperature T."
+    },
+    {
+      "topic": "Adiabatic Process Equation",
+      "latex": "P V^{\\gamma} = \\text{const}",
+      "mathml": "<mrow><mi>P</mi><msup><mi>V</mi><mrow><mi>&#x003B3;</mi></mrow></msup><mo>&#x0003D;</mo><mtext>const</mtext></mrow>",
+      "desc": "Relation between pressure P and volume V during a reversible adiabatic process of an ideal gas with gamma = C_p / C_v."
+    },
+    {
+      "topic": "Adiabatic Work Done",
+      "latex": "W = \\frac{n R (T_1 - T_2)}{\\gamma - 1}",
+      "mathml": "<mrow><mi>W</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>n</mi><mi>R</mi><mo stretchy=\"false\">&#x00028;</mo><msub><mi>T</mi><mn>1</mn></msub><mo>&#x02212;</mo><msub><mi>T</mi><mn>2</mn></msub><mo stretchy=\"false\">&#x00029;</mo></mrow><mrow><mi>&#x003B3;</mi><mo>&#x02212;</mo><mn>1</mn></mrow></mfrac></mrow>",
+      "desc": "Work done by n moles of an ideal gas changing temperature from T_1 to T_2 in a reversible adiabatic process."
+    },
+    {
+      "topic": "Heat Engine Efficiency",
+      "latex": "\\eta = \\frac{W}{Q_1} = 1 - \\frac{Q_2}{Q_1}",
+      "mathml": "<mrow><mi>&#x003B7;</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>W</mi></mrow><mrow><msub><mi>Q</mi><mn>1</mn></msub></mrow></mfrac><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mfrac><mrow><msub><mi>Q</mi><mn>2</mn></msub></mrow><mrow><msub><mi>Q</mi><mn>1</mn></msub></mrow></mfrac></mrow>",
+      "desc": "Fraction of absorbed heat Q_1 converted into net work W when heat Q_2 is rejected to the cold reservoir in a cyclic engine."
+    },
+    {
+      "topic": "Carnot Engine Efficiency",
+      "latex": "\\eta = 1 - \\frac{T_2}{T_1}",
+      "mathml": "<mrow><mi>&#x003B7;</mi><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mfrac><mrow><msub><mi>T</mi><mn>2</mn></msub></mrow><mrow><msub><mi>T</mi><mn>1</mn></msub></mrow></mfrac></mrow>",
+      "desc": "Maximum theoretical efficiency of a reversible engine operating between source temperature T_1 and sink temperature T_2 in kelvin."
+    },
+    {
+      "topic": "Coefficient of Performance of Refrigerator",
+      "latex": "\\alpha = \\frac{Q_2}{W} = \\frac{Q_2}{Q_1 - Q_2}",
+      "mathml": "<mrow><mi>&#x003B1;</mi><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>Q</mi><mn>2</mn></msub></mrow><mrow><mi>W</mi></mrow></mfrac><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>Q</mi><mn>2</mn></msub></mrow><mrow><msub><mi>Q</mi><mn>1</mn></msub><mo>&#x02212;</mo><msub><mi>Q</mi><mn>2</mn></msub></mrow></mfrac></mrow>",
+      "desc": "Ratio of heat Q_2 extracted from the cold reservoir to external work W supplied per cycle, with Q_1 rejected to the hot reservoir."
+    }
+  ],
+  "kinetic_theory": [
+    {
+      "topic": "Ideal Gas Law",
+      "latex": "P V = n R T = k_B N T",
+      "mathml": "<mrow><mi>P</mi><mi>V</mi><mo>&#x0003D;</mo><mi>n</mi><mi>R</mi><mi>T</mi><mo>&#x0003D;</mo><msub><mi>k</mi><mi>B</mi></msub><mi>N</mi><mi>T</mi></mrow>",
+      "desc": "Equation of state linking pressure P, volume V, and kelvin temperature T for n moles (or N molecules) using gas constant R and Boltzmann constant k_B."
+    },
+    {
+      "topic": "Kinetic Theory Pressure",
+      "latex": "P = \\frac{1}{3} \\rho v_{\\text{rms}}^2",
+      "mathml": "<mrow><mi>P</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mi>&#x003C1;</mi><msubsup><mi>v</mi><mrow><mtext>rms</mtext></mrow><mn>2</mn></msubsup></mrow>",
+      "desc": "Pressure exerted by an ideal gas of mass density rho and root-mean-square molecular speed v_rms."
+    },
+    {
+      "topic": "Average Translational Kinetic Energy",
+      "latex": "E = \\frac{3}{2} k_B T",
+      "mathml": "<mrow><mi>E</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac><msub><mi>k</mi><mi>B</mi></msub><mi>T</mi></mrow>",
+      "desc": "Mean translational kinetic energy per molecule of an ideal gas in thermal equilibrium at kelvin temperature T."
+    },
+    {
+      "topic": "Root Mean Square Speed",
+      "latex": "v_{\\text{rms}} = \\sqrt{\\frac{3 R T}{M}} = \\sqrt{\\frac{3 k_B T}{m}}",
+      "mathml": "<mrow><msub><mi>v</mi><mrow><mtext>rms</mtext></mrow></msub><mo>&#x0003D;</mo><msqrt><mrow><mfrac><mrow><mn>3</mn><mi>R</mi><mi>T</mi></mrow><mrow><mi>M</mi></mrow></mfrac></mrow></msqrt><mo>&#x0003D;</mo><msqrt><mrow><mfrac><mrow><mn>3</mn><msub><mi>k</mi><mi>B</mi></msub><mi>T</mi></mrow><mrow><mi>m</mi></mrow></mfrac></mrow></msqrt></mrow>",
+      "desc": "RMS speed of ideal gas molecules at kelvin temperature T with molar mass M and single-molecule mass m."
+    },
+    {
+      "topic": "Internal Energy from Equipartition",
+      "latex": "U = \\frac{f}{2} n R T",
+      "mathml": "<mrow><mi>U</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>f</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mi>n</mi><mi>R</mi><mi>T</mi></mrow>",
+      "desc": "Total internal energy of n moles of an ideal gas having f degrees of freedom at kelvin temperature T."
+    },
+    {
+      "topic": "Specific Heat Ratio",
+      "latex": "\\gamma = 1 + \\frac{2}{f}",
+      "mathml": "<mrow><mi>&#x003B3;</mi><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002B;</mo><mfrac><mrow><mn>2</mn></mrow><mrow><mi>f</mi></mrow></mfrac></mrow>",
+      "desc": "Adiabatic index C_p / C_v of an ideal gas expressed in terms of its degrees of freedom f."
+    },
+    {
+      "topic": "Mean Free Path",
+      "latex": "\\bar{l} = \\frac{1}{\\sqrt{2} n \\pi d^2}",
+      "mathml": "<mrow><mover><mrow><mi>l</mi></mrow><mo stretchy=\"true\">&#x000AF;</mo></mover><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt><mi>n</mi><mi>&#x003C0;</mi><msup><mi>d</mi><mn>2</mn></msup></mrow></mfrac></mrow>",
+      "desc": "Average distance travelled by a gas molecule of diameter d between successive collisions at molecular number density n."
+    }
+  ],
+  "oscillations": [
+    {
+      "topic": "Displacement in SHM",
+      "latex": "x(t) = A \\cos(\\omega t + \\phi)",
+      "mathml": "<mrow><mi>x</mi><mo stretchy=\"false\">&#x00028;</mo><mi>t</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mi>A</mi><mi>cos</mi><mo stretchy=\"false\">&#x00028;</mo><mi>&#x003C9;</mi><mi>t</mi><mo>&#x0002B;</mo><mi>&#x003D5;</mi><mo stretchy=\"false\">&#x00029;</mo></mrow>",
+      "desc": "Position at time t in simple harmonic motion with amplitude A, angular frequency omega, and phase constant phi."
+    },
+    {
+      "topic": "Velocity in SHM",
+      "latex": "v(t) = -\\omega A \\sin(\\omega t + \\phi)",
+      "mathml": "<mrow><mi>v</mi><mo stretchy=\"false\">&#x00028;</mo><mi>t</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mo>&#x02212;</mo><mi>&#x003C9;</mi><mi>A</mi><mi>sin</mi><mo stretchy=\"false\">&#x00028;</mo><mi>&#x003C9;</mi><mi>t</mi><mo>&#x0002B;</mo><mi>&#x003D5;</mi><mo stretchy=\"false\">&#x00029;</mo></mrow>",
+      "desc": "Instantaneous velocity in simple harmonic motion corresponding to displacement x(t) = A cos(omega t + phi)."
+    },
+    {
+      "topic": "Acceleration in SHM",
+      "latex": "a(t) = -\\omega^2 x(t)",
+      "mathml": "<mrow><mi>a</mi><mo stretchy=\"false\">&#x00028;</mo><mi>t</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mo>&#x02212;</mo><msup><mi>&#x003C9;</mi><mn>2</mn></msup><mi>x</mi><mo stretchy=\"false\">&#x00028;</mo><mi>t</mi><mo stretchy=\"false\">&#x00029;</mo></mrow>",
+      "desc": "Defining relation showing acceleration is proportional and oppositely directed to displacement x(t)."
+    },
+    {
+      "topic": "Restoring Force Law",
+      "latex": "F = -k x",
+      "mathml": "<mrow><mi>F</mi><mo>&#x0003D;</mo><mo>&#x02212;</mo><mi>k</mi><mi>x</mi></mrow>",
+      "desc": "Linear restoring force directed toward equilibrium x = 0 with force constant k = m omega^2."
+    },
+    {
+      "topic": "Period of a Mass-Spring System",
+      "latex": "T = 2 \\pi \\sqrt{\\frac{m}{k}}",
+      "mathml": "<mrow><mi>T</mi><mo>&#x0003D;</mo><mn>2</mn><mi>&#x003C0;</mi><msqrt><mrow><mfrac><mrow><mi>m</mi></mrow><mrow><mi>k</mi></mrow></mfrac></mrow></msqrt></mrow>",
+      "desc": "Time period of oscillation for a mass m attached to a light ideal spring of stiffness constant k."
+    },
+    {
+      "topic": "Period of a Simple Pendulum",
+      "latex": "T = 2 \\pi \\sqrt{\\frac{L}{g}}",
+      "mathml": "<mrow><mi>T</mi><mo>&#x0003D;</mo><mn>2</mn><mi>&#x003C0;</mi><msqrt><mrow><mfrac><mrow><mi>L</mi></mrow><mrow><mi>g</mi></mrow></mfrac></mrow></msqrt></mrow>",
+      "desc": "Time period of a simple pendulum of length L under gravity g, valid for small angular displacements."
+    },
+    {
+      "topic": "Kinetic Energy in SHM",
+      "latex": "K = \\frac{1}{2} k (A^2 - x^2)",
+      "mathml": "<mrow><mi>K</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi>k</mi><mo stretchy=\"false\">&#x00028;</mo><msup><mi>A</mi><mn>2</mn></msup><mo>&#x02212;</mo><msup><mi>x</mi><mn>2</mn></msup><mo stretchy=\"false\">&#x00029;</mo></mrow>",
+      "desc": "Kinetic energy of a simple harmonic oscillator with force constant k and amplitude A at displacement x."
+    },
+    {
+      "topic": "Potential Energy in SHM",
+      "latex": "U = \\frac{1}{2} k x^2",
+      "mathml": "<mrow><mi>U</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi>k</mi><msup><mi>x</mi><mn>2</mn></msup></mrow>",
+      "desc": "Elastic potential energy stored in an SHM system of force constant k at displacement x from equilibrium."
+    },
+    {
+      "topic": "Total Mechanical Energy in SHM",
+      "latex": "E = \\frac{1}{2} k A^2 = \\frac{1}{2} m \\omega^2 A^2",
+      "mathml": "<mrow><mi>E</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi>k</mi><msup><mi>A</mi><mn>2</mn></msup><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi>m</mi><msup><mi>&#x003C9;</mi><mn>2</mn></msup><msup><mi>A</mi><mn>2</mn></msup></mrow>",
+      "desc": "Conserved sum of kinetic and potential energies in undamped SHM of mass m, angular frequency omega, and amplitude A."
+    }
+  ],
+  "waves": [
+    {
+      "topic": "Travelling Harmonic Wave",
+      "latex": "y(x, t) = a \\sin(k x - \\omega t + \\phi)",
+      "mathml": "<mrow><mi>y</mi><mo stretchy=\"false\">&#x00028;</mo><mi>x</mi><mo>&#x0002C;</mo><mi>t</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mi>a</mi><mi>sin</mi><mo stretchy=\"false\">&#x00028;</mo><mi>k</mi><mi>x</mi><mo>&#x02212;</mo><mi>&#x003C9;</mi><mi>t</mi><mo>&#x0002B;</mo><mi>&#x003D5;</mi><mo stretchy=\"false\">&#x00029;</mo></mrow>",
+      "desc": "Displacement of a sinusoidal wave with amplitude a, wave number k, angular frequency omega, and phase phi moving along positive x."
+    },
+    {
+      "topic": "Wave Speed Relation",
+      "latex": "v = \\frac{\\omega}{k} = \\lambda \\nu = \\frac{\\lambda}{T}",
+      "mathml": "<mrow><mi>v</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>&#x003C9;</mi></mrow><mrow><mi>k</mi></mrow></mfrac><mo>&#x0003D;</mo><mi>&#x003BB;</mi><mi>&#x003BD;</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>&#x003BB;</mi></mrow><mrow><mi>T</mi></mrow></mfrac></mrow>",
+      "desc": "Propagation speed v linked to angular frequency omega, wave number k, wavelength lambda, frequency nu, and period T."
+    },
+    {
+      "topic": "Angular Wave Number",
+      "latex": "k = \\frac{2 \\pi}{\\lambda}",
+      "mathml": "<mrow><mi>k</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>2</mn><mi>&#x003C0;</mi></mrow><mrow><mi>&#x003BB;</mi></mrow></mfrac></mrow>",
+      "desc": "Spatial phase change per unit distance (in rad/m) for a periodic wave of wavelength lambda."
+    },
+    {
+      "topic": "Wave Speed on a Stretched String",
+      "latex": "v = \\sqrt{\\frac{T}{\\mu}}",
+      "mathml": "<mrow><mi>v</mi><mo>&#x0003D;</mo><msqrt><mrow><mfrac><mrow><mi>T</mi></mrow><mrow><mi>&#x003BC;</mi></mrow></mfrac></mrow></msqrt></mrow>",
+      "desc": "Speed of transverse waves on a flexible string under tension T with linear mass density mu."
+    },
+    {
+      "topic": "Speed of Sound in an Ideal Gas",
+      "latex": "v = \\sqrt{\\frac{\\gamma P}{\\rho}}",
+      "mathml": "<mrow><mi>v</mi><mo>&#x0003D;</mo><msqrt><mrow><mfrac><mrow><mi>&#x003B3;</mi><mi>P</mi></mrow><mrow><mi>&#x003C1;</mi></mrow></mfrac></mrow></msqrt></mrow>",
+      "desc": "Laplace-corrected adiabatic speed of longitudinal sound waves at equilibrium pressure P, density rho, and ratio gamma = C_p / C_v."
+    },
+    {
+      "topic": "Normal Modes of a Fixed String",
+      "latex": "\\nu_n = \\frac{n v}{2 L}",
+      "mathml": "<mrow><msub><mi>&#x003BD;</mi><mi>n</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mi>n</mi><mi>v</mi></mrow><mrow><mn>2</mn><mi>L</mi></mrow></mfrac></mrow>",
+      "desc": "Allowed harmonic frequencies (n = 1, 2, 3, ...) of standing waves on a string of length L fixed at both ends."
+    },
+    {
+      "topic": "Normal Modes of a Closed Organ Pipe",
+      "latex": "\\nu_n = \\frac{(2n - 1) v}{4 L}",
+      "mathml": "<mrow><msub><mi>&#x003BD;</mi><mi>n</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mo stretchy=\"false\">&#x00028;</mo><mn>2</mn><mi>n</mi><mo>&#x02212;</mo><mn>1</mn><mo stretchy=\"false\">&#x00029;</mo><mi>v</mi></mrow><mrow><mn>4</mn><mi>L</mi></mrow></mfrac></mrow>",
+      "desc": "Allowed odd harmonic frequencies (n = 1, 2, 3, ...) of an air column of length L closed at one end and open at the other."
+    },
+    {
+      "topic": "Normal Modes of an Open Organ Pipe",
+      "latex": "\\nu_n = \\frac{n v}{2 L}",
+      "mathml": "<mrow><msub><mi>&#x003BD;</mi><mi>n</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mi>n</mi><mi>v</mi></mrow><mrow><mn>2</mn><mi>L</mi></mrow></mfrac></mrow>",
+      "desc": "Allowed harmonic frequencies (n = 1, 2, 3, ...) of an air column of length L open at both ends."
+    },
+    {
+      "topic": "Beat Frequency",
+      "latex": "\\nu_{\\text{beat}} = |\\nu_1 - \\nu_2|",
+      "mathml": "<mrow><msub><mi>&#x003BD;</mi><mrow><mtext>beat</mtext></mrow></msub><mo>&#x0003D;</mo><mo stretchy=\"false\">&#x0007C;</mo><msub><mi>&#x003BD;</mi><mn>1</mn></msub><mo>&#x02212;</mo><msub><mi>&#x003BD;</mi><mn>2</mn></msub><mo stretchy=\"false\">&#x0007C;</mo></mrow>",
+      "desc": "Frequency of intensity waxing and waning produced by superposition of two sound waves of close frequencies nu_1 and nu_2."
+    },
+    {
+      "topic": "Doppler Effect",
+      "latex": "\\nu = \\nu_0 \\frac{v + v_o}{v - v_s}",
+      "mathml": "<mrow><mi>&#x003BD;</mi><mo>&#x0003D;</mo><msub><mi>&#x003BD;</mi><mn>0</mn></msub><mfrac><mrow><mi>v</mi><mo>&#x0002B;</mo><msub><mi>v</mi><mi>o</mi></msub></mrow><mrow><mi>v</mi><mo>&#x02212;</mo><msub><mi>v</mi><mi>s</mi></msub></mrow></mfrac></mrow>",
+      "desc": "Observed frequency nu for emitted frequency nu_0 and sound speed v, with observer speed v_o positive toward source and source speed v_s positive toward observer."
     }
   ]
 }

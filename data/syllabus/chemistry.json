@@ -1,0 +1,74 @@
+[
+  {
+    "grade": "Class 11",
+    "subject": "Chemistry",
+    "chapter_num": "1",
+    "chapter": "Some Basic Concepts of Chemistry",
+    "topics": [
+      "Laws of Chemical Combination",
+      "Mole Concept and Molar Mass",
+      "Empirical and Molecular Formula",
+      "Stoichiometry and Limiting Reagent"
+    ]
+  },
+  {
+    "grade": "Class 11",
+    "subject": "Chemistry",
+    "chapter_num": "2",
+    "chapter": "Structure of Atom",
+    "topics": [
+      "Bohr's Model for Hydrogen Atom",
+      "Quantum Numbers and Shapes of Orbitals",
+      "Aufbau Principle, Pauli Exclusion, and Hund's Rule",
+      "de Broglie Relation and Heisenberg Uncertainty Principle"
+    ]
+  },
+  {
+    "grade": "Class 11",
+    "subject": "Chemistry",
+    "chapter_num": "5",
+    "chapter": "Chemical Thermodynamics",
+    "topics": [
+      "First Law of Thermodynamics and Internal Energy",
+      "Enthalpy, Heat Capacity, and Hess's Law",
+      "Entropy and Second Law of Thermodynamics",
+      "Gibbs Energy Change and Spontaneity"
+    ]
+  },
+  {
+    "grade": "Class 12",
+    "subject": "Chemistry",
+    "chapter_num": "1",
+    "chapter": "Solutions",
+    "topics": [
+      "Molarity, Molality, and Mole Fraction",
+      "Henry's Law and Raoult's Law",
+      "Colligative Properties (RLVP, Boiling/Freezing Point, Osmotic Pressure)",
+      "van't Hoff Factor and Abnormal Molar Mass"
+    ]
+  },
+  {
+    "grade": "Class 12",
+    "subject": "Chemistry",
+    "chapter_num": "2",
+    "chapter": "Electrochemistry",
+    "topics": [
+      "Galvanic Cells and Standard Electrode Potential",
+      "Nernst Equation and Equilibrium Constant",
+      "Conductance, Molar Conductivity, and Kohlrausch's Law",
+      "Faraday's Laws of Electrolysis"
+    ]
+  },
+  {
+    "grade": "Class 12",
+    "subject": "Chemistry",
+    "chapter_num": "3",
+    "chapter": "Chemical Kinetics",
+    "topics": [
+      "Rate of Reaction and Rate Law Expression",
+      "Zero Order and First Order Integrated Rate Equations",
+      "Half-Life Period and Pseudo First Order Reactions",
+      "Arrhenius Equation and Activation Energy"
+    ]
+  }
+]

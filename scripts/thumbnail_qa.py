@@ -64,3 +64,55 @@ def audit_thumbnail(
         "issues": issues,
         "warnings": warnings,
     }
+
+
+def audit_thumbnail_spec(
+    spec: Dict[str, Any],
+    *,
+    expected_year: Optional[str] = None,
+    expected_board: Optional[str] = None,
+) -> Dict[str, Any]:
+    """
+    Zero-token text accuracy QA for a thumbnail spec before rendering.
+
+    Catches:
+    - Empty headline (`display_title`) or badge
+    - Duplicate badge word inside headline (e.g. 'Notes' in both badge & title)
+    - Hindi content paired with English-only badge
+    - Year or board mismatch against source metadata
+    """
+    import re
+
+    issues: List[str] = []
+    warnings: List[str] = []
+
+    title = str(spec.get("display_title") or "").strip()
+    badge = str(spec.get("badge") or "").strip()
+    medium = str(spec.get("medium") or "en").lower()
+    year = str(spec.get("year") or "").strip()
+    board = str(spec.get("board") or "").strip()
+
+    if not title:
+        issues.append("Thumbnail display_title is empty.")
+    if not badge:
+        issues.append("Thumbnail badge is empty.")
+    if len(title) > 48:
+        warnings.append(f"Display title is long ({len(title)} chars); may wrap tightly or clip.")
+
+    if title and badge:
+        for word in re.findall(r"[A-Za-z]{4,}", badge):
+            if word.lower() not in {"ncert", "free", "year", "model", "sample"} and re.search(rf"\b{re.escape(word)}\b", title, re.IGNORECASE):
+                warnings.append(f"Redundant word '{word}' appears in both badge and headline.")
+
+    has_dev = any("\u0900" <= ch <= "\u097f" for ch in badge)
+    if medium == "hi" and badge and not has_dev and badge.upper() not in {"PYQ", "MCQ PRACTICE"}:
+        if not any(ch.isdigit() for ch in badge):
+            warnings.append(f"Hindi content has English badge '{badge}'.")
+
+    if expected_year and year and str(expected_year) != year:
+        issues.append(f"Year mismatch: thumbnail spec has '{year}', expected '{expected_year}'.")
+
+    if expected_board and board and expected_board.lower() not in board.lower() and board.lower() not in expected_board.lower():
+        issues.append(f"Board mismatch: thumbnail spec has '{board}', expected '{expected_board}'.")
+
+    return {"passed": len(issues) == 0, "issues": issues, "warnings": warnings}

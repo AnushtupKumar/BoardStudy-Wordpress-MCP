@@ -40,7 +40,7 @@ For every non-trivial task (`WP Draft Post`, `Drive PDF Pack`, `Google Doc Repor
 - Perform the actual work using `./boardstudy`, WordPress MCP, Firecrawl, Drive, and Sheets.
 - **No "Optional" shortcuts:** Never stop at listing URLs and write *"Optional: download PDFs"* when direct HTTP-200 PDFs exist and downloading them is safe and in scope. Push the deliverable to usable completion.
 - Use parallel subagents (`invoke_subagent`) or `./boardstudy batch` when processing 3+ chapters, sources, or PDFs.
-- Cap single-run volume sensibly (e.g., 5–10 PDFs per tick for large multi-subject queues), but always log exact `completed_task` and `remaining_task` so the next tick drains automatically.
+- Complete the full scoped queue in the current run when feasible; only pause with exact `completed_task` and `remaining_task` logged if blocked by rate limits, missing inputs, or tool/context limits so the next tick resumes cleanly.
 
 ### Role C — Independent Reviewer (Mandatory Subagent Gate)
 Before setting `Status = Ready to Review` or `Done`, spawn a **separate subagent** via `invoke_subagent` (Role: `QA Deliverable Reviewer`) to verify the actual produced artifact against every DoD item:
@@ -55,12 +55,18 @@ Before setting `Status = Ready to Review` or `Done`, spawn a **separate subagent
 ## 3. Deliverable-Specific Definition of Done (DoD) Rubrics
 
 ### `WP Draft Post`
-- [ ] PDF downloaded and checked via `./boardstudy extract` (title, grade, subject, chapter, medium confirmed).
-- [ ] `./boardstudy pipeline` run cleanly; `preview_grid.webp` visually inspected for blank, rotated, garbled, or wrong-medium pages.
-- [ ] Featured banner (1200×675 HD, zero grid lines) + all WebP pages uploaded with 100% alt text and assigned to the right FileBird folder (`folderId` camelCase).
-- [ ] Live WooCommerce `related_product` URL and price verified via `/wc/store/v1/products` (or `wp_acf_update_fields`).
+- [ ] Source acquired and converted to PDF:
+  - For **Google Docs** (`application/vnd.google-apps.document`), export directly via `gdrive readonly export <doc_id> <out>.pdf --format pdf` (skips unnecessary `.docx` round-trip and preserves Devanagari/tables).
+  - For **raw `.docx`** files, download and convert to PDF first (e.g., LibreOffice headless) before rendering.
+  - Check via `./boardstudy extract` (title, grade, subject, chapter, medium confirmed).
+- [ ] `./boardstudy pipeline` (or `./boardstudy process` + `./boardstudy preview`) run cleanly; `preview_grid.webp` visually inspected for blank, rotated, garbled, or wrong-medium pages. Delete any orphaned blank-page uploads from WP Media Library if excluded from the gallery.
+- [ ] Featured banner (1200×675 HD, zero grid lines) visually inspected: zero tofu boxes (`□`), zero truncated titles, accurate `NCERT SOLUTIONS` vs. `NCERT NOTES` label, and real rendered Page 1 preview (do **not** ship default hardcoded wrong-formula card from `banner_generator.py`).
+- [ ] All WebP pages + banner uploaded in parallel via REST API (`./boardstudy upload --manifest ... --workers 4 --filebird-folder <folder_id>`, 100% alt text; load `.env` safely if bash doesn't auto-export it; if `media mkdir` hits `401`, use MCP `wp_rest_write` POST `/filebird/v1/new-folder`; fallback to MCP `wp_upload_media` only if `.env` is missing).
+- [ ] Live WooCommerce `related_product` URL and price verified via `/wc/store/v1/products` (or `wp_acf_update_fields`). If no matching product exists yet, note it explicitly in `Update / Notes`.
 - [ ] `./boardstudy audit <payload>.json` exits 0 (**0 blockers**), status is `draft`.
-- [ ] Preview link generated (`wp_create_preview_link`) and placed in `Result Link`.
+- [ ] **Live render check:** For Spectra `wp:uagb/image-gallery`, ALWAYS set `"readyToRender": true` and `"classMigrate": true` (plus `subtype`/`link`/`sizes.full.width`/`height`/`orientation` on each `mediaGallery` item, zero border widths). After creating/updating the post, read back `content.rendered` via `GET /wp/v2/posts/<id>?context=edit` (or `wp_get_post_full`) and confirm `<img` count == expected page count and `spectra-image-gallery` is present.
+- [ ] Preview link generated (`wp_create_preview_link`), saved in `created_post.json`, and placed in `Result Link`.
+- [ ] Run summary explicitly states the conversion chain performed (e.g., Google Doc → PDF export → WebP render → REST upload → draft post).
 
 ### `Drive PDF Pack`
 - [ ] Sources verified via `./boardstudy db sources` first; known `blocked_cloudflare` / `redirect_broken` sites skipped.
@@ -87,13 +93,20 @@ Before setting `Status = Ready to Review` or `Done`, spawn a **separate subagent
 - [ ] Purge cache **only for that post** (`wp_clear_cache(scope="posts", post_ids=[<id>])`).
 - [ ] Verify the updated field reads back cleanly.
 
+### `YouTube Study Pack`
+- [ ] Pre-flight: Run `./boardstudy aistudio run --launch-chrome --check-chrome` to connect to the dedicated automation Chrome profile (`~/.config/boardstudy-chrome`, port `9222`, no repeated `chrome://inspect` approval prompts). Only set `Status = Needs Help` if that profile is not yet signed in to Google AI Studio (never bypass Google sign-in).
+- [ ] Run extraction one video at a time using `./boardstudy aistudio run --launch-chrome --playlist <playlist.json> --outdir <dir>` (uses `Clipboard.prototype` + `execCommand` hook on AI Studio's `Copy as markdown` button; zero DOM `innerText` fallback).
+- [ ] Run `./boardstudy aistudio audit-md --dir <dir>` and confirm **0 failures** (every file has `# ` H1 heading, `$` LaTeX for math/science, `< 3000` lines, and no broken multi-line KaTeX artifacts).
+- [ ] If any video returns empty or hits a recitation block, retry with paraphrased wording (or split long 4h+ videos into 2 turns) and re-run `audit-md`.
+- [ ] Record exact completed vs. remaining video indices in the playlist JSON and `'AI Context'`.
+
 ---
 
 ## 4. Recommended Model Tiering
 
 | Step / Automation | Recommended Model | Why |
 | :--- | :--- | :--- |
-| Drive / Sheet polling, dedup checks, comment spam filtering | `flash_lite` or `flash` | Fast, low cost, deterministic routing. |
+| **Drive / Sheet polling, dedup checks, comment spam filtering** | `flash_lite` or `flash` | Fast, low cost, deterministic routing. |
 | PDF extraction, link verification, batch formatting | `flash` | Good balance of speed and structured execution. |
 | Task planning, open-ended research, editorial writing, QA review | `pro` | Dramatically better judgment, completeness, and self-critique. |
 

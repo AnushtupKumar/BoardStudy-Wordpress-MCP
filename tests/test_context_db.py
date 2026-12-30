@@ -11,6 +11,8 @@ from scripts.context_db import (
     mark_file_uploaded,
     record_audit_findings,
     seed_verified_sources,
+    upsert_source,
+    upsert_source_files,
     upsert_task_context,
 )
 
@@ -24,33 +26,53 @@ class TestContextDB(unittest.TestCase):
     def tearDown(self):
         self.tmpdir.cleanup()
 
+    def _seed_sample_source(self):
+        upsert_source(
+            source_id="sample-model-papers",
+            board="Sample Board",
+            grade="Class 12",
+            resource_type="Model Paper",
+            year="2027",
+            index_url="https://example.com/papers",
+            base_url="https://example.com/files/",
+            access_status="direct_pdf",
+            db_path=self.db_path,
+        )
+        upsert_source_files(
+            "sample-model-papers",
+            [
+                ("Physics", "physics.pdf", "https://example.com/files/physics.pdf", "uploaded", "DRIVE_1", "FOLDER_1"),
+                ("Chemistry", "chemistry.pdf", "https://example.com/files/chemistry.pdf", "pending", "", "FOLDER_1"),
+                ("Maths", "maths.pdf", "https://example.com/files/maths.pdf", "pending", "", "FOLDER_1"),
+                ("Biology", "biology.pdf", "https://example.com/files/biology.pdf", "pending", "", "FOLDER_1"),
+                ("English", "english.pdf", "https://example.com/files/english.pdf", "pending", "", "FOLDER_1"),
+            ],
+            db_path=self.db_path,
+        )
+
     def test_seed_idempotent_and_counts(self):
         r1 = seed_verified_sources(self.db_path)
         r2 = seed_verified_sources(self.db_path)
-        self.assertEqual(r1["sources"], 3)
-        self.assertEqual(r1["uploaded"], 12)
-        self.assertEqual(r1["pending"], 21)
-        self.assertEqual(r2["pending"], 21)
-
-        direct = list_sources(access_status="direct_pdf", db_path=self.db_path)
-        self.assertEqual(len(direct), 1)
-        self.assertEqual(direct[0]["total_files"], 33)
+        self.assertEqual(r1["sources"], 2)
+        self.assertEqual(r2["sources"], 2)
 
         blocked = list_sources(access_status="blocked_cloudflare", db_path=self.db_path)
         self.assertEqual(len(blocked), 1)
+        broken = list_sources(access_status="redirect_broken", db_path=self.db_path)
+        self.assertEqual(len(broken), 1)
 
     def test_mark_file_uploaded(self):
-        seed_verified_sources(self.db_path)
-        before = len(get_pending_files("bseb-class12-model-2027", db_path=self.db_path))
+        self._seed_sample_source()
+        before = len(get_pending_files("sample-model-papers", db_path=self.db_path))
         ok = mark_file_uploaded(
-            "bseb-class12-model-2027",
-            "107_207_307_503_Urdu.pdf",
-            drive_file_id="DRIVE_URDU_1",
-            drive_folder_id="1Vv8B_jpLfWcgpKoCukCd5YJldx2qoQ4m",
+            "sample-model-papers",
+            "chemistry.pdf",
+            drive_file_id="DRIVE_CHEM_1",
+            drive_folder_id="FOLDER_1",
             db_path=self.db_path,
         )
         self.assertTrue(ok)
-        after = len(get_pending_files("bseb-class12-model-2027", db_path=self.db_path))
+        after = len(get_pending_files("sample-model-papers", db_path=self.db_path))
         self.assertEqual(after, before - 1)
 
     def test_task_context_upsert(self):
@@ -98,7 +120,14 @@ class TestContextDB(unittest.TestCase):
         self.assertEqual(third[0]["post_id"], 102)
 
     def test_get_resume_queue(self):
-        seed_verified_sources(self.db_path)
+        self._seed_sample_source()
+        upsert_task_context(
+            1,
+            "Sample unfinished task",
+            remaining_task="Finish remaining PDFs",
+            status="In Progress",
+            db_path=self.db_path,
+        )
         record_audit_findings(
             [
                 {
@@ -121,7 +150,7 @@ class TestContextDB(unittest.TestCase):
         )
         q = get_resume_queue(max_files_per_source=3, max_audit_items=5, db_path=self.db_path)
         self.assertEqual(q["summary"]["pending_source_count"], 1)
-        self.assertEqual(q["summary"]["pending_files_total"], 21)
+        self.assertEqual(q["summary"]["pending_files_total"], 4)
         self.assertEqual(len(q["pending_sources"][0]["next_batch"]), 3)
         self.assertEqual(q["summary"]["unfinished_tasks_count"], 1)
         self.assertEqual(q["summary"]["unqueued_audit_count"], 2)

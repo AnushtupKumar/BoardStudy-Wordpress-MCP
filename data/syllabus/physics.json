@@ -1,0 +1,351 @@
+[
+  {
+    "grade": "Class 9",
+    "subject": "Physics",
+    "chapter_num": "4",
+    "chapter": "Describing Motion Around Us",
+    "topics": [
+      "Motion in a Straight Line, Distance and Displacement",
+      "Average Speed, Velocity and Acceleration",
+      "Position-Time and Velocity-Time Graphs",
+      "Equations of Motion",
+      "Uniform Circular Motion"
+    ]
+  },
+  {
+    "grade": "Class 9",
+    "subject": "Physics",
+    "chapter_num": "6",
+    "chapter": "How Forces Affect Motion",
+    "topics": [
+      "Concept of Force and Measuring Force",
+      "Balanced and Unbalanced Forces",
+      "The Force of Friction",
+      "Newton's First Law of Motion and Inertia",
+      "Newton's Second Law of Motion",
+      "Newton's Third Law and Forces on a System of Objects"
+    ]
+  },
+  {
+    "grade": "Class 9",
+    "subject": "Physics",
+    "chapter_num": "7",
+    "chapter": "Work, Energy, and Simple Machines",
+    "topics": [
+      "Work Done by a Constant Force",
+      "The Work-Energy Theorem",
+      "Forms of Energy and Interconversion",
+      "Kinetic Energy, Potential Energy and Conservation of Mechanical Energy",
+      "Power",
+      "Simple Machines: Pulley, Inclined Plane and Lever"
+    ]
+  },
+  {
+    "grade": "Class 9",
+    "subject": "Physics",
+    "chapter_num": "10",
+    "chapter": "Sound Waves: Characteristics and Applications",
+    "topics": [
+      "Production and Propagation of Sound",
+      "Longitudinal Sound Waves and Energy of Sound Waves",
+      "Graphical Representation of a Sound Wave",
+      "Characteristics, Speed and Human Perception of Sound",
+      "Reflection of Sound: Echo and Reverberation",
+      "Ultrasonic and Infrasonic Waves, Echolocation and SONAR"
+    ]
+  },
+  {
+    "grade": "Class 10",
+    "subject": "Physics",
+    "chapter_num": "9",
+    "chapter": "Light – Reflection and Refraction",
+    "topics": [
+      "Reflection of Light",
+      "Spherical Mirrors",
+      "Mirror Formula and Magnification",
+      "Refraction of Light",
+      "Refraction by Spherical Lenses",
+      "Lens Formula, Magnification and Power of a Lens"
+    ]
+  },
+  {
+    "grade": "Class 10",
+    "subject": "Physics",
+    "chapter_num": "10",
+    "chapter": "The Human Eye and the Colourful World",
+    "topics": [
+      "The Human Eye",
+      "Defects of Vision and Their Correction",
+      "Refraction of Light Through a Prism",
+      "Dispersion of White Light by a Glass Prism",
+      "Atmospheric Refraction",
+      "Scattering of Light"
+    ]
+  },
+  {
+    "grade": "Class 10",
+    "subject": "Physics",
+    "chapter_num": "11",
+    "chapter": "Electricity",
+    "topics": [
+      "Electric Current and Circuit",
+      "Electric Potential and Potential Difference",
+      "Ohm's Law and Resistance",
+      "Factors Affecting Resistance",
+      "Resistance of a System of Resistors",
+      "Heating Effect of Electric Current and Electric Power"
+    ]
+  },
+  {
+    "grade": "Class 10",
+    "subject": "Physics",
+    "chapter_num": "12",
+    "chapter": "Magnetic Effects of Electric Current",
+    "topics": [
+      "Magnetic Field and Field Lines",
+      "Magnetic Field due to a Straight Conductor and Circular Loop",
+      "Magnetic Field due to a Solenoid",
+      "Force on a Current-Carrying Conductor in a Magnetic Field",
+      "Domestic Electric Circuits"
+    ]
+  },
+  {
+    "grade": "Class 11",
+    "subject": "Physics",
+    "chapter_num": "1",
+    "chapter": "Units and Measurements",
+    "topics": [
+      "The International System of Units",
+      "Significant Figures",
+      "Dimensions of Physical Quantities",
+      "Dimensional Formulae and Dimensional Equations",
+      "Dimensional Analysis and Its Applications"
+    ]
+  },
+  {
+    "grade": "Class 11",
+    "subject": "Physics",
+    "chapter_num": "2",
+    "chapter": "Motion in a Straight Line",
+    "topics": [
+      "Instantaneous Velocity and Speed",
+      "Average and Instantaneous Acceleration",
+      "Kinematic Equations for Uniformly Accelerated Motion",
+      "Motion Under Gravity (Free Fall)",
+      "Graphical Representation of Motion"
+    ]
+  },
+  {
+    "grade": "Class 11",
+    "subject": "Physics",
+    "chapter_num": "3",
+    "chapter": "Motion in a Plane",
+    "topics": [
+      "Scalars and Vectors",
+      "Addition, Subtraction and Resolution of Vectors",
+      "Motion in a Plane with Constant Acceleration",
+      "Projectile Motion",
+      "Uniform Circular Motion"
+    ]
+  },
+  {
+    "grade": "Class 11",
+    "subject": "Physics",
+    "chapter_num": "4",
+    "chapter": "Laws of Motion",
+    "topics": [
+      "Newton's First Law of Motion and Inertia",
+      "Newton's Second Law of Motion and Impulse",
+      "Newton's Third Law of Motion",
+      "Conservation of Momentum",
+      "Equilibrium of a Particle and Friction",
+      "Circular Motion and Banking of Roads"
+    ]
+  },
+  {
+    "grade": "Class 11",
+    "subject": "Physics",
+    "chapter_num": "5",
+    "chapter": "Work, Energy and Power",
+    "topics": [
+      "The Scalar Product of Vectors",
+      "Work and the Work-Energy Theorem",
+      "Work Done by a Variable Force",
+      "Potential Energy and Conservation of Mechanical Energy",
+      "Power",
+      "Elastic and Inelastic Collisions"
+    ]
+  },
+  {
+    "grade": "Class 11",
+    "subject": "Physics",
+    "chapter_num": "6",
+    "chapter": "System of Particles and Rotational Motion",
+    "topics": [
+      "Centre of Mass and Its Motion",
+      "Linear Momentum of a System of Particles",
+      "Vector Product, Torque and Angular Momentum",
+      "Equilibrium of a Rigid Body",
+      "Moment of Inertia and Rotational Kinematics",
+      "Conservation of Angular Momentum"
+    ]
+  },
+  {
+    "grade": "Class 11",
+    "subject": "Physics",
+    "chapter_num": "7",
+    "chapter": "Gravitation",
+    "topics": [
+      "Kepler's Laws of Planetary Motion",
+      "Universal Law of Gravitation",
+      "Acceleration Due to Gravity and Its Variation",
+      "Gravitational Potential Energy",
+      "Escape Speed",
+      "Earth Satellites and Energy of an Orbiting Satellite"
+    ]
+  },
+  {
+    "grade": "Class 11",
+    "subject": "Physics",
+    "chapter_num": "8",
+    "chapter": "Mechanical Properties of Solids",
+    "topics": [
+      "Stress and Strain",
+      "Hooke's Law and Stress-Strain Curve",
+      "Elastic Moduli (Young's, Shear and Bulk)",
+      "Poisson's Ratio and Elastic Potential Energy",
+      "Applications of Elastic Behaviour of Materials"
+    ]
+  },
+  {
+    "grade": "Class 11",
+    "subject": "Physics",
+    "chapter_num": "9",
+    "chapter": "Mechanical Properties of Fluids",
+    "topics": [
+      "Pressure and Pascal's Law",
+      "Streamline Flow and Equation of Continuity",
+      "Bernoulli's Principle and Its Applications",
+      "Viscosity and Stokes' Law",
+      "Surface Tension, Surface Energy and Capillarity"
+    ]
+  },
+  {
+    "grade": "Class 11",
+    "subject": "Physics",
+    "chapter_num": "10",
+    "chapter": "Thermal Properties of Matter",
+    "topics": [
+      "Temperature and Ideal Gas Equation",
+      "Thermal Expansion",
+      "Specific Heat Capacity and Calorimetry",
+      "Change of State and Latent Heat",
+      "Heat Transfer (Conduction, Convection and Radiation)",
+      "Newton's Law of Cooling"
+    ]
+  },
+  {
+    "grade": "Class 11",
+    "subject": "Physics",
+    "chapter_num": "11",
+    "chapter": "Thermodynamics",
+    "topics": [
+      "Thermal Equilibrium and Zeroth Law of Thermodynamics",
+      "Heat, Internal Energy and Work",
+      "First Law of Thermodynamics and Specific Heat Capacity",
+      "Thermodynamic State Variables and Processes",
+      "Second Law of Thermodynamics",
+      "Reversible, Irreversible Processes and Carnot Engine"
+    ]
+  },
+  {
+    "grade": "Class 11",
+    "subject": "Physics",
+    "chapter_num": "12",
+    "chapter": "Kinetic Theory",
+    "topics": [
+      "Molecular Nature of Matter",
+      "Behaviour of Gases and Ideal Gas Equation",
+      "Kinetic Theory of an Ideal Gas",
+      "Law of Equipartition of Energy",
+      "Specific Heat Capacity of Gases",
+      "Mean Free Path"
+    ]
+  },
+  {
+    "grade": "Class 11",
+    "subject": "Physics",
+    "chapter_num": "13",
+    "chapter": "Oscillations",
+    "topics": [
+      "Periodic and Oscillatory Motions",
+      "Simple Harmonic Motion (SHM)",
+      "SHM and Uniform Circular Motion",
+      "Velocity and Acceleration in SHM",
+      "Force Law and Energy in SHM",
+      "Simple Pendulum and Spring Oscillations"
+    ]
+  },
+  {
+    "grade": "Class 11",
+    "subject": "Physics",
+    "chapter_num": "14",
+    "chapter": "Waves",
+    "topics": [
+      "Transverse and Longitudinal Waves",
+      "Displacement Relation in a Progressive Wave",
+      "Speed of a Travelling Wave",
+      "Principle of Superposition of Waves",
+      "Reflection of Waves and Standing Waves",
+      "Beats"
+    ]
+  },
+  {
+    "grade": "Class 12",
+    "subject": "Physics",
+    "chapter_num": "1",
+    "chapter": "Electric Charges and Fields",
+    "topics": [
+      "Coulomb's Law and Superposition Principle",
+      "Electric Field Lines and Electric Dipole",
+      "Electric Flux and Gauss's Law",
+      "Applications of Gauss's Law (Wire, Sheet, Shell)"
+    ]
+  },
+  {
+    "grade": "Class 12",
+    "subject": "Physics",
+    "chapter_num": "2",
+    "chapter": "Electrostatic Potential and Capacitance",
+    "topics": [
+      "Electric Potential and Equipotential Surfaces",
+      "Potential Energy of a System of Charges",
+      "Parallel Plate Capacitor and Dielectrics",
+      "Series and Parallel Combinations of Capacitors"
+    ]
+  },
+  {
+    "grade": "Class 12",
+    "subject": "Physics",
+    "chapter_num": "3",
+    "chapter": "Current Electricity",
+    "topics": [
+      "Ohm's Law, Drift Velocity, and Resistivity",
+      "Kirchhoff's Rules (KCL and KVL)",
+      "Wheatstone Bridge and Meter Bridge",
+      "Cells, EMF, and Internal Resistance"
+    ]
+  },
+  {
+    "grade": "Class 12",
+    "subject": "Physics",
+    "chapter_num": "9",
+    "chapter": "Ray Optics and Optical Instruments",
+    "topics": [
+      "Reflection by Spherical Mirrors and Mirror Formula",
+      "Refraction, Snell's Law, and Total Internal Reflection",
+      "Lens Maker's Formula and Power of a Lens",
+      "Microscope and Telescope Ray Diagrams"
+    ]
+  }
+]

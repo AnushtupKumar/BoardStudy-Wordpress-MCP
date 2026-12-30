@@ -64,10 +64,10 @@ pip install -r requirements.txt
 ./boardstudy queue --json
 ./boardstudy db seed
 ./boardstudy db sources
-./boardstudy db pending --source bseb-class12-model-2027
+./boardstudy db pending --source <source_id>
 ./boardstudy db audit-queue fix_queue.json --max-items 5 --mark-queued --json
 ./boardstudy fetch links "https://biharboardonline.com/modelpaperinter.html" --save-source bseb-12-2027 --board "Bihar Board" --grade "Class 12" --json
-./boardstudy fetch download --source bseb-class12-model-2027 --outdir "scratch/bseb_rest" --limit 5 --json
+./boardstudy fetch download --source <source_id> --outdir "scratch/downloads" --limit 5 --json
 
 # Media, dedup & FileBird management
 ./boardstudy media stats

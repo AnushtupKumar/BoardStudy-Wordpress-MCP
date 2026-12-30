@@ -92,7 +92,7 @@ The unified CLI tool `./boardstudy` (powered by `.venv/bin/python3`) automates a
 ./boardstudy queue --json
 ./boardstudy verify-links --file "scratch/links.md" --json
 ./boardstudy db sources
-./boardstudy db pending --source bseb-class12-model-2027
+./boardstudy db pending --source <source_id>
 ./boardstudy db mark-uploaded --source <id> --filename "<name>" --drive-file-id <fid> --drive-folder-id <folder_id>
 ./boardstudy db log-task --row 2 --summary "..." --source-url "..." --drive-folder-id "..." --completed "..." --remaining "..."
 ./boardstudy db audit-queue fix_queue.json --max-items 5 --mark-queued --json
@@ -106,12 +106,15 @@ The unified CLI tool `./boardstudy` (powered by `.venv/bin/python3`) automates a
 
 # Token-saving web PDF link extractor & downloader (zero HTML in AI context; skips anti-bot gates):
 ./boardstudy fetch links "https://biharboardonline.com/modelpaperinter.html" --save-source bseb-12-2027 --board "Bihar Board" --grade "Class 12" --json
-./boardstudy fetch download --source bseb-class12-model-2027 --outdir "scratch/bseb_rest" --limit 5 --json
+./boardstudy fetch download --source <source_id> --outdir "scratch/downloads" --limit 5 --json
 
 # Process PDF to 180 DPI WebP & canonical manifest.json (parallel + cached):
+# Note: For Google Docs sources, export directly via `gdrive readonly export <doc_id> <out>.pdf --format pdf`
+# (preserves Hindi/Devanagari & tables better than .docx round-trip). For raw .docx files, convert to PDF first via LibreOffice.
 ./boardstudy process "path/to/notes.pdf" --title "Post Title" --workers 4
 
 # Generate 1200x675 HD featured banner (aurora / studio / royal):
+# Always inspect the rendered banner visually (no missing-glyph □ tofu boxes, no truncated titles, no wrong hardcoded formulas).
 ./boardstudy banner --grade "Class 10" --subject "Maths" --chapter "Probability" --style aurora --output banner.webp
 
 # View authentic human text template (single source of truth in scripts/templates.py):
@@ -124,6 +127,7 @@ The unified CLI tool `./boardstudy` (powered by `.venv/bin/python3`) automates a
 ./boardstudy audit payload.json
 
 # Media management (live stats, FileBird search/create/assign, alt audit, post inspect):
+# Note: Load .env explicitly when running standalone REST commands in bash; if `media mkdir` returns 401, create folders via MCP `wp_rest_write` POST `/filebird/v1/new-folder`.
 ./boardstudy media stats
 ./boardstudy media folders --search "Chemistry" --top 10 --json
 ./boardstudy media mkdir --title "New Folder" --parent <parent_id>
@@ -131,7 +135,7 @@ The unified CLI tool `./boardstudy` (powered by `.venv/bin/python3`) automates a
 ./boardstudy media audit-alt --limit 50 --missing-only
 ./boardstudy media post <post_id>
 
-# Concurrent bulk upload with retry/backoff & optional FileBird folder assignment:
+# Concurrent bulk upload with retry/backoff & FileBird folder assignment (DEFAULT when .env is configured; fallback to MCP wp_upload_media only without .env):
 ./boardstudy upload --manifest "processed_slug/manifest.json" --workers 4 --filebird-folder <folder_id>
 
 # WooCommerce digital products engine (Scan, covers, CSV, ZIP, REST publish):

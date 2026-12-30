@@ -123,16 +123,20 @@ Every uploaded media asset must have a descriptive, SEO-optimized alt tag assign
 
 ---
 
-## 5. Media Upload Pipeline & FileBird Integration via MCP Tools
+## 5. Media Upload Pipeline & FileBird Integration (REST API Default)
 
-When uploading media assets through the assistant MCP bridge:
+**Default (Fastest — Concurrent REST API via `.env`):** Use `./boardstudy upload` whenever `.env` has `WP_SITE_URL`, `WP_USER`, and `WP_APP_PASSWORD` configured (4 parallel workers, automatic retry/backoff, alt tags, and FileBird folder assignment):
 
-### Step 1: Upload Asset via `wp_upload_media`
+```bash
+./boardstudy upload --manifest "processed_slug/manifest.json" --workers 4 --filebird-folder <folder_id>
+```
+
+### Fallback (Only if `.env` is unavailable): Upload via MCP `wp_upload_media`
 * For small assets (< 100 KB): Upload via `content_base64` or link upload.
 * For standard assets: Call `wp_upload_media` with `filename`, `size`, and `sha256` to receive a one-time `upload_url`, curl the file with `BypassSandbox: true`, then complete the registration with `upload_id`, `title`, and `alt_text`.
 
-### Step 2: Ensure FileBird Folder Exists
-Verify that the target FileBird folder (e.g. `Product Covers` or `Notes Preview Screenshots`) exists via `/filebird/v1/get-folders`. If not, create it via `/filebird/v1/new-folder` under the appropriate parent folder ID.
+### Ensure FileBird Folder Exists
+Verify that the target FileBird folder (e.g. `Product Covers` or `Notes Preview Screenshots`) exists via `./boardstudy media folders --search "<name>"` (or `/filebird/v1/get-folders`). If not, create it via `./boardstudy media mkdir --title "<name>" --parent <parent_id>` (or `/filebird/v1/new-folder`).
 
 ---
 

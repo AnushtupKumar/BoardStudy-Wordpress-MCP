@@ -1,0 +1,254 @@
+{
+  "notes": {
+    "style": "aurora",
+    "accent_override": null,
+    "en": {
+      "badge": "NCERT NOTES",
+      "subtitle": "Complete Handwritten Notes & Key Concepts",
+      "bullets": [
+        "Full Theory Explained in Simple Language",
+        "All Derivations, Equations & Diagrams",
+        "Exam-Ready Revision Structure"
+      ],
+      "cta": "DOWNLOAD PDF",
+      "trust_top": "100% Free • High-Resolution PDF",
+      "trust_bot": "Prepared by Board & Exam Toppers"
+    },
+    "hi": {
+      "badge": "अध्याय नोट्स",
+      "subtitle": "सम्पूर्ण हस्तलिखित नोट्स एवं मुख्य बिंदु",
+      "bullets": [
+        "सम्पूर्ण थ्योरी सरल एवं स्पष्ट भाषा में",
+        "सभी आवश्यक सूत्र, निगमन एवं आरेख",
+        "बोर्ड परीक्षा के लिए त्वरित पुनरावृत्ति"
+      ],
+      "cta": "डाउनलोड PDF",
+      "trust_top": "100% निःशुल्क • उच्च गुणवत्ता PDF",
+      "trust_bot": "बोर्ड टॉपर्स द्वारा तैयार"
+    }
+  },
+  "solutions": {
+    "style": "solution_book",
+    "accent_override": [14, 116, 144],
+    "en": {
+      "badge": "NCERT SOLUTIONS",
+      "subtitle": "Step-by-Step Verified Exercise Answers",
+      "bullets": [
+        "All Textbook Exercises Fully Solved",
+        "Clear Marking-Scheme Step Presentation",
+        "Printable & Mobile-Friendly PDF"
+      ],
+      "cta": "GET SOLUTIONS",
+      "trust_top": "100% Free • Exercise-Wise PDF",
+      "trust_bot": "Verified by Subject Educators"
+    },
+    "hi": {
+      "badge": "एनसीईआरटी हल",
+      "subtitle": "प्रश्नावली-वार सटीक एवं चरणबद्ध उत्तर",
+      "bullets": [
+        "सभी पाठ्यपुस्तक प्रश्नों के पूर्ण हल",
+        "बोर्ड परीक्षा अंक योजना के अनुसार प्रस्तुति",
+        "स्पष्ट एवं प्रिंट योग्य PDF"
+      ],
+      "cta": "हल डाउनलोड करें",
+      "trust_top": "100% निःशुल्क • सटीक हल PDF",
+      "trust_bot": "अनुभवी शिक्षकों द्वारा सत्यापित"
+    }
+  },
+  "pyq": {
+    "style": "exam_paper",
+    "accent_override": [245, 158, 11],
+    "en": {
+      "badge": "PYQ {year}",
+      "subtitle": "{board} Previous Year Question Paper",
+      "bullets": [
+        "Authentic Past Board Exam Paper",
+        "High-Weightage Repeated Questions",
+        "Best for Timed Exam Practice"
+      ],
+      "cta": "DOWNLOAD PYQ",
+      "trust_top": "100% Free • Official Board Paper",
+      "trust_bot": "Practice Real Exam Difficulty"
+    },
+    "hi": {
+      "badge": "पिछला पेपर {year}",
+      "subtitle": "{board} पिछले वर्ष का प्रश्न पत्र",
+      "bullets": [
+        "असली बोर्ड परीक्षा प्रश्न पत्र",
+        "बार-बार पूछे जाने वाले महत्वपूर्ण प्रश्न",
+        "समयबद्ध अभ्यास के लिए सर्वोत्तम"
+      ],
+      "cta": "पेपर डाउनलोड करें",
+      "trust_top": "100% निःशुल्क • बोर्ड प्रश्न पत्र",
+      "trust_bot": "असली परीक्षा स्तर का अभ्यास"
+    }
+  },
+  "model_paper": {
+    "style": "exam_paper",
+    "accent_override": [239, 68, 68],
+    "en": {
+      "badge": "MODEL PAPER {year}",
+      "subtitle": "{board} Official Pattern Practice Paper",
+      "bullets": [
+        "Latest Exam Blueprint & Weightage",
+        "Section-Wise Objective & Subjective Set",
+        "Ready for Full-Length Mock Test"
+      ],
+      "cta": "MODEL PAPER PDF",
+      "trust_top": "100% Free • Latest {year} Pattern",
+      "trust_bot": "Aligned with {board} Guidelines"
+    },
+    "hi": {
+      "badge": "मॉडल पेपर {year}",
+      "subtitle": "{board} नवीनतम पैटर्न अभ्यास पत्र",
+      "bullets": [
+        "नवीनतम परीक्षा ब्लूप्रिंट के अनुसार",
+        "वस्तुनिष्ठ एवं लघु/दीर्घ उत्तरीय प्रश्न",
+        "पूर्ण मॉक टेस्ट के लिए तैयार"
+      ],
+      "cta": "मॉडल पेपर PDF",
+      "trust_top": "100% निःशुल्क • नवीनतम पैटर्न",
+      "trust_bot": "{board} दिशा-निर्देशों पर आधारित"
+    }
+  },
+  "sample_paper": {
+    "style": "exam_paper",
+    "accent_override": [99, 102, 241],
+    "en": {
+      "badge": "SAMPLE PAPER {year}",
+      "subtitle": "{board} Practice Set & Exam Blueprint",
+      "bullets": [
+        "Full Syllabus Mock Question Paper",
+        "Balanced Easy, Medium & Hard Questions",
+        "Build Speed & Exam Confidence"
+      ],
+      "cta": "DOWNLOAD SET",
+      "trust_top": "100% Free • Printable Mock Paper",
+      "trust_bot": "Designed for Board Exam Readiness"
+    },
+    "hi": {
+      "badge": "सैंपल पेपर {year}",
+      "subtitle": "{board} अभ्यास प्रश्न पत्र",
+      "bullets": [
+        "सम्पूर्ण पाठ्यक्रम आधारित मॉक पेपर",
+        "सरल से कठिन प्रश्नों का संतुलित सेट",
+        "समय प्रबंधन एवं आत्मविश्वास के लिए"
+      ],
+      "cta": "सेट डाउनलोड करें",
+      "trust_top": "100% निःशुल्क • अभ्यास पेपर PDF",
+      "trust_bot": "बोर्ड परीक्षा तैयारी के लिए"
+    }
+  },
+  "mind_map": {
+    "style": "mind_map_canvas",
+    "accent_override": [20, 184, 166],
+    "en": {
+      "badge": "MIND MAP",
+      "subtitle": "1-Page Visual Chapter Revision Map",
+      "bullets": [
+        "Entire Chapter Connected on One Page",
+        "Fast Last-Minute Visual Recall",
+        "Clean High-Contrast Printable Layout"
+      ],
+      "cta": "GET MIND MAP",
+      "trust_top": "100% Free • 1-Page Revision PDF",
+      "trust_bot": "Ideal for Last-Day Exam Revision"
+    },
+    "hi": {
+      "badge": "माइंड मैप",
+      "subtitle": "1-पृष्ठ त्वरित अध्याय पुनरावृत्ति चार्ट",
+      "bullets": [
+        "पूरा अध्याय एक ही पृष्ठ पर संक्षिप्त",
+        "परीक्षा से पहले तेज़ स्मरण के लिए",
+        "स्पष्ट एवं प्रिंट योग्य डिज़ाइन"
+      ],
+      "cta": "माइंड मैप PDF",
+      "trust_top": "100% निःशुल्क • 1-पेज रिवीजन",
+      "trust_bot": "अंतिम दिन के रिवीजन हेतु सर्वोत्तम"
+    }
+  },
+  "formula_sheet": {
+    "style": "formula_card",
+    "accent_override": [249, 115, 22],
+    "en": {
+      "badge": "FORMULA SHEET",
+      "subtitle": "All Key Identities, Laws & Equations",
+      "bullets": [
+        "Every Must-Know Formula in One Place",
+        "Quick Reference for Numericals & Proofs",
+        "Crisp Printable Desk Sheet"
+      ],
+      "cta": "FORMULA PDF",
+      "trust_top": "100% Free • Quick Formula Sheet",
+      "trust_bot": "Board, JEE & NEET Revision Ready"
+    },
+    "hi": {
+      "badge": "सूत्र संग्रह",
+      "subtitle": "सभी प्रमुख सूत्र, नियम एवं समीकरण",
+      "bullets": [
+        "सभी आवश्यक सूत्र एक ही स्थान पर",
+        "संख्यात्मक प्रश्नों के लिए त्वरित संदर्भ",
+        "स्पष्ट एवं प्रिंट योग्य PDF शीट"
+      ],
+      "cta": "सूत्र PDF डाउनलोड",
+      "trust_top": "100% निःशुल्क • सूत्र संग्रह PDF",
+      "trust_bot": "बोर्ड एवं प्रतियोगी परीक्षा हेतु"
+    }
+  },
+  "mcq_quiz": {
+    "style": "quiz_arena",
+    "accent_override": [16, 185, 129],
+    "en": {
+      "badge": "MCQ PRACTICE",
+      "subtitle": "Important Objective Questions with Key",
+      "bullets": [
+        "High-Scoring Multiple Choice Questions",
+        "Verified Answer Key Included",
+        "Covers NCERT & Board Patterns"
+      ],
+      "cta": "PRACTICE MCQs",
+      "trust_top": "100% Free • Objective Question Set",
+      "trust_bot": "Boost Section-A Accuracy"
+    },
+    "hi": {
+      "badge": "MCQ अभ्यास",
+      "subtitle": "महत्वपूर्ण वस्तुनिष्ठ प्रश्न एवं उत्तरकुंजी",
+      "bullets": [
+        "अधिक अंक दिलाने वाले बहुविकल्पीय प्रश्न",
+        "सत्यापित उत्तरकुंजी सहित",
+        "एनसीईआरटी एवं बोर्ड पैटर्न आधारित"
+      ],
+      "cta": "MCQ डाउनलोड करें",
+      "trust_top": "100% निःशुल्क • वस्तुनिष्ठ प्रश्न सेट",
+      "trust_bot": "सेक्शन-A में पूरे अंक हेतु"
+    }
+  },
+  "bundle": {
+    "style": "royal",
+    "accent_override": [245, 158, 11],
+    "en": {
+      "badge": "STUDY BUNDLE",
+      "subtitle": "Complete Subject Pack • Instant Download",
+      "bullets": [
+        "All Chapters Organized in One Pack",
+        "High-Resolution Ad-Free PDFs",
+        "6-Month Instant Download Access"
+      ],
+      "cta": "GET BUNDLE",
+      "trust_top": "Verified Topper Pack • Instant PDF",
+      "trust_bot": "Trusted by 1,300+ BoardStudy Students"
+    },
+    "hi": {
+      "badge": "स्टडी बंडल",
+      "subtitle": "सम्पूर्ण विषय पैक • तुरंत डाउनलोड",
+      "bullets": [
+        "सभी अध्याय एक ही व्यवस्थित पैक में",
+        "उच्च गुणवत्ता विज्ञापन-मुक्त PDF",
+        "6 माह तक तुरंत डाउनलोड सुविधा"
+      ],
+      "cta": "बंडल प्राप्त करें",
+      "trust_top": "सत्यापित टॉपर पैक • तुरंत PDF",
+      "trust_bot": "1,300+ छात्रों का विश्वास"
+    }
+  }
+}

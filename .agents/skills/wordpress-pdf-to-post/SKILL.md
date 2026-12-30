@@ -106,7 +106,11 @@ Render a modern Aurora slate-glow featured banner (zero grid lines):
 ```bash
 ./boardstudy banner --grade "Class 11" --subject "Chemistry" --chapter "Chapter 5: Thermodynamics" --style aurora --output banner.webp
 ```
-Upload the banner via `wp_upload_media` and set its alt tag to `{Post Title} Featured Image`.
+Upload the banner and all WebP pages in parallel via the REST API uploader (default — requires `.env`):
+```bash
+./boardstudy upload --manifest "processed_slug/manifest.json" --workers 4 --filebird-folder <folder_id>
+```
+Ensure the banner alt tag is set to `{Post Title} Featured Image` (fall back to MCP `wp_upload_media` only if `.env` is unavailable).
 
 ---
 
